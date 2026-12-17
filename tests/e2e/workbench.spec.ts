@@ -583,6 +583,8 @@ test('M1 creates a reference and independent boards; immediate navigation flushe
   await page.getByRole('button', { name: '＋ 思想卡', exact: true }).click();
   const card = page.locator('[data-card-id]').first();
   await expect(card).toBeVisible();
+  // Wait for the new card's automatic focus before moving to its title.
+  await expect(card.getByRole('textbox', { name: '思想卡正文' })).toBeFocused();
   const geometry = await card.evaluateHandle((element) => {
     const collapsed: string[] = [];
     const observer = new MutationObserver((records) => {
@@ -1222,6 +1224,8 @@ for (const conflict of [false, true]) {
 test('M2 global text and geometry history survives reload for 20 undo and redo steps', async ({
   page,
 }) => {
+  // Sixty persisted operations, each checked via a separate CLI snapshot.
+  test.slow();
   const r = snapshot().data.regions[0],
     label = page.locator(`[data-region-title="${r.id}"]`);
   for (let i = 0; i < 20; i++) {
@@ -1646,6 +1650,16 @@ test('M4 wheel pans, pinch zooms and region handles resize only geometry with es
   await openRegion(page, region.id);
   await page.getByRole('button', { name: '关闭区域管理' }).click();
   const path = page.locator(`[data-region-id="${region.id}"]`);
+  const savedResize = async (previous: string) => {
+    const currentPath = () => snapshot().data.regions[0].path;
+    await expect.poll(currentPath).not.toBe(previous);
+    // A resize preview can still occupy the handle while the mutation
+    // response travels back from SQLite. Wait for the committed view.
+    await expect(page.locator('.save-status')).toHaveText('已保存');
+    const saved = currentPath();
+    await expect(path).toHaveAttribute('d', saved);
+    return saved;
+  };
   const bbox = () =>
     path.evaluate((e) => {
       const b = (e as SVGGraphicsElement).getBBox();
@@ -1661,18 +1675,15 @@ test('M4 wheel pans, pinch zooms and region handles resize only geometry with es
   await page.mouse.move(hb.x + 65, hb.y + 45, { steps: 8 });
   await page.mouse.up();
   await page.keyboard.up('Shift');
-  await expect
-    .poll(() => snapshot().data.regions[0].path)
-    .not.toBe(region.path);
+  const ratioPath = await savedResize(region.path);
   const b1 = await bbox();
   expect(b1.width / b1.height).toBeCloseTo(b0.width / b0.height, 3);
-  const ratioPath = snapshot().data.regions[0].path;
   hb = (await handle.boundingBox())!;
   await page.mouse.move(hb.x + 12, hb.y + 12);
   await page.mouse.down();
   await page.mouse.move(hb.x + 52, hb.y + 12, { steps: 6 });
   await page.mouse.up();
-  await expect.poll(() => snapshot().data.regions[0].path).not.toBe(ratioPath);
+  await savedResize(ratioPath);
   const free = await bbox();
   expect(free.width).toBeGreaterThan(b1.width + 30);
   expect(free.height).toBeCloseTo(b1.height, 1);
@@ -1689,9 +1700,7 @@ test('M4 wheel pans, pinch zooms and region handles resize only geometry with es
   await page.mouse.down();
   await page.mouse.move(hb.x + 35, hb.y + 5, { steps: 5 });
   await page.mouse.up();
-  await expect.poll(() => snapshot().data.regions[0].path).not.toBe(ratioPath);
-  const committed = snapshot().data.regions[0].path;
-  await expect(path).toHaveAttribute('d', committed);
+  const committed = await savedResize(ratioPath);
   await expect
     .poll(async () => (await bbox()).width)
     .toBeGreaterThan(b1.width + 30);
