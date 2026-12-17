@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.4 · Unreleased candidate
+## [0.1.4](https://github.com/hmylg/literature-thoughtboard/releases/tag/v0.1.4) · Pre-release · 2026-12-17
+
+First public pre-release for macOS (Apple silicon and Intel) and Windows x64. [Download and install](docs/public/DOWNLOAD.md) · [下载与安装](docs/public/DOWNLOAD.zh-CN.md)
 
 - Keep each board's zoom and reading position when switching boards immediately after returning from project home.
 - Open a hands-on practice board from Welcome, project home or Help. Six editable cards demonstrate moving, resizing, writing, adding, deleting, undoing, citing, linking and grouping.

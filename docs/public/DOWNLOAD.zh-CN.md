@@ -2,21 +2,21 @@
 
 [English](DOWNLOAD.md) · **简体中文** · [返回首页](../../README.zh-CN.md) · [安装图解](QUICKSTART.md)
 
-**0.1.4 候选版 · 安装包尚未公开。** 选择设备可先看安装步骤，也可以[从源码启动](../../README.zh-CN.md#从源码启动)。
+**0.1.4 预发布版** · [官方发布页](https://github.com/hmylg/literature-thoughtboard/releases/tag/v0.1.4)
 
-请只从本项目的 GitHub Releases 页面下载安装包。两种 Mac 共用一个安装包，打开后会自动选择对应架构。
+请只从本项目的 GitHub Releases 页面下载。两个 Mac 入口共用同一个通用安装包，只需下载一次。
 
-[![Mac · Apple 芯片 · 暂未开放下载，查看安装说明](images/thoughtboard-apple-zh.svg)](#macos)
+[![下载 Mac · Apple 芯片 · DMG](images/thoughtboard-apple-zh.svg)](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-macos-universal.dmg)
 
-**[Mac · Apple 芯片 · 暂未开放下载，查看安装说明](#macos)**
+**[下载 Mac · Apple 芯片 · DMG](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-macos-universal.dmg)**
 
-[![Mac · Intel 芯片 · 暂未开放下载，查看安装说明](images/thoughtboard-intel-zh.svg)](#macos)
+[![下载 Mac · Intel 芯片 · DMG](images/thoughtboard-intel-zh.svg)](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-macos-universal.dmg)
 
-**[Mac · Intel 芯片 · 暂未开放下载，查看安装说明](#macos)**
+**[下载 Mac · Intel 芯片 · DMG](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-macos-universal.dmg)**
 
-[![Windows x64 · 暂未开放下载，查看安装说明](images/thoughtboard-windows-zh.svg)](#windows)
+[![下载 Windows x64 · EXE](images/thoughtboard-windows-zh.svg)](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-windows-x64-setup.exe)
 
-**[Windows x64 · 暂未开放下载，查看安装说明](#windows)**
+**[下载 Windows x64 · EXE](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-windows-x64-setup.exe)**
 
 ## 怎么选
 
@@ -26,7 +26,7 @@
 
 打开 DMG，把 Literature Thoughtboard 拖入「应用程序」。推出映像，从「应用程序」启动。可搜「文献工作板」或「Literature Thoughtboard」。
 
-0.1.4 本地候选包在 Apple 芯片上已验证原生运行，不需要 Rosetta。包含 Intel 架构，Intel 实机待测。该候选包为临时签名，未做 Developer ID 签名或公证。
+已在 Apple 芯片 Mac 上验证原生运行，无需 Rosetta。安装包包含 Intel 版本，尚未在 Intel Mac 上实测。应用使用临时签名，未做 Developer ID 签名和 Apple 公证。
 
 ## Windows
 
@@ -36,7 +36,7 @@
 
 安装包尚未签名，Windows 可能提示「未知发布者」。如果看到「Windows 已保护你的电脑」，请先确认安装包来自本项目的 GitHub Releases 页面。确认来源且系统允许时，可选「更多信息 → 仍要运行」。来源不明或没有此选项时，请停止安装，不要关闭系统保护。
 
-0.1.4 候选包已在一台 Windows 11 电脑上实测安装、升级、重装和卸载。全新系统上的首次安装仍待测试。
+已在 Windows 测试环境验证空资料库下的首次安装、重装和卸载。此前的候选包还在一台 Windows 11 电脑上实测了保留资料的跨版本升级。
 
 ## 第一次打开
 

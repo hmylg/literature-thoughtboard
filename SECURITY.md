@@ -14,7 +14,7 @@ Include the app version, operating system and architecture, affected feature, ex
 
 ## Distribution
 
-0.1.4 is a pre-release candidate. There is no maintained older release line. The macOS candidate is ad hoc signed without Developer ID or notarization. The Windows installer is unsigned. Keep system protections enabled. Review [build and verification steps](docs/public/RELEASE.md) before running an artifact. There is no automated application update service.
+[0.1.4](https://github.com/hmylg/literature-thoughtboard/releases/tag/v0.1.4) is a public pre-release. There is no maintained older release line. The macOS app is ad hoc signed without Developer ID or notarization. The Windows installer is unsigned. Keep system protections enabled. Review [build and verification steps](docs/public/RELEASE.md) before running an artifact. There is no automated application update service.
 
 ## 中文提示
 

@@ -135,7 +135,7 @@ The workflow retains installer candidates and checksums for review for 14 days a
 
 ## Enable installer downloads
 
-Both READMEs link to a native GitHub Markdown page. The pre-release pages point to installation instructions while the packages are unavailable. After publishing a tested release, verify the attached filenames, final signatures, and combined `SHA256SUMS`. Update the platform test notes in both READMEs and `scripts/downloads.py` to match the reviewed binaries.
+Both READMEs have a download banner linking to installation instructions and a row of direct installer links. After publishing a tested release, verify the attached filenames, final signatures, and combined `SHA256SUMS`. Update the platform test notes in both READMEs, the guides and `scripts/downloads.py` to match the reviewed binaries. Keep the existing download links live until the replacement files are public.
 
 Set `REPOSITORY` to the public owner and repository separated by a slash. Run these commands in the checkout for that version. To make only the Mac package available, use `--platform macos` in both commands.
 
@@ -145,7 +145,7 @@ python3 scripts/downloads.py --repo "$REPOSITORY" --platform macos windows --wri
 python3 -m unittest discover -s tests/release -v
 ```
 
-The first command previews both pages. The second writes [English](DOWNLOAD.md) and [Chinese](DOWNLOAD.zh-CN.md). It reads the [public release by version tag](https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name) and checks asset names, upload state, size and download URLs. It rejects drafts or missing files. It performs no uploads, commits or publication. Review the diff and test both Mac links, the Windows link and the release page before committing the pages. The checksum file is still checked as a maintainer asset. Keep previous release links live until the replacement is ready.
+The first command previews both pages and the direct links. The second writes the [English](DOWNLOAD.md) and [Chinese](DOWNLOAD.zh-CN.md) pages and replaces only the row between the download markers in each README. The script reads the [public release by version tag](https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name), checks asset names, upload state, size and download URLs, and rejects drafts or missing files. It uses the release’s pre-release flag and checks the checksum file as a maintainer asset. It performs no uploads, commits or publication. Review the diff and test both Mac links, the Windows link and the release page before committing the changes.
 
 ## Publishing the next version
 

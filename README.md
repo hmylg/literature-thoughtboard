@@ -4,7 +4,11 @@
 
 **Your thoughts. Your data. Your AI.**
 
-[![Download Literature Thoughtboard. Choose a Mac or Windows installer and check its availability.](docs/public/images/thoughtboard-download-en.svg)](docs/public/DOWNLOAD.md)
+[![Download Literature Thoughtboard for Mac or Windows and see installation instructions.](docs/public/images/thoughtboard-download-en.svg)](docs/public/DOWNLOAD.md)
+
+<!-- downloads:start -->
+**[0.1.4 Pre-release](https://github.com/hmylg/literature-thoughtboard/releases/tag/v0.1.4)** · [Mac (Apple silicon) ↓ DMG](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-macos-universal.dmg) · [Mac (Intel) ↓ DMG](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-macos-universal.dmg) · [Windows x64 ↓ EXE](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-windows-x64-setup.exe)
+<!-- downloads:end -->
 
 Literature Thoughtboard is a local-first, open-source desktop app for organizing research papers and thinking visually. Put evidence, interpretations, and open questions on a free-form canvas. Draw the connections between them and invite an AI agent of your choice to work alongside you.
 
@@ -73,10 +77,10 @@ The local Model Context Protocol (MCP) server in 0.1.4 exposes 33 tools. The app
 
 ## Installation
 
-**[Choose your Mac or Windows installer](docs/public/DOWNLOAD.md)** to see current availability and verification status. Version 0.1.4 is a release candidate. Download installers only from this project’s GitHub Releases page.
+**[Choose your installer](docs/public/DOWNLOAD.md)** or [open the illustrated guide](docs/public/GUIDE.en.md#installation). Download only from this project’s GitHub Releases page. Before upgrading, export a full `.thoughtpack` backup.
 
-- **macOS** · The universal DMG includes arm64 and x86_64. Open `*-macos-universal.dmg`, drag the app into Applications, eject the disk image, and launch the installed copy. Search for “Literature Thoughtboard” or “文献工作板”. Native execution has been verified on Apple silicon. Intel hardware still needs testing. The candidate is ad hoc signed, without Developer ID signing or notarization.
-- **Windows x64** · Run `*-windows-x64-setup.exe` to install for the current user, then launch from the desktop or Start. Setup may download WebView2 if needed. Upgrading, reinstalling, or uninstalling keeps your projects, references, and images. Tested on one Windows 11 PC, including install, upgrade, reinstall, and uninstall. A first install on a clean system still needs testing. The installer is not code-signed yet. [If Windows shows a warning, read this first](docs/public/DOWNLOAD.md#windows).
+- **macOS** · Both Mac links download the same universal DMG. Open it, drag the app into Applications, eject the disk image, and open the installed copy. Search for “Literature Thoughtboard” or “文献工作板”. The app runs natively on Apple silicon. The Intel build still needs a hardware test. The app has an ad hoc signature, without Developer ID signing or Apple notarization.
+- **Windows x64** · Run the EXE for your account, then open the app from the desktop or Start menu. Setup may download WebView2 if needed. Upgrading, reinstalling, or uninstalling keeps your projects, references, and images. The installer is unsigned. [If Windows shows a warning, read this first](docs/public/DOWNLOAD.md#windows).
 
 [Illustrated guide and FAQ](docs/public/GUIDE.en.md) · [Build and release checks](docs/public/RELEASE.md)
 

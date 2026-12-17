@@ -30,10 +30,47 @@ class DownloadsTests(unittest.TestCase):
             home = root.read_text(encoding='utf-8')
             self.assertIn(f'thoughtboard-download-{lang}.svg)](docs/public/{name})', home)
             self.assertEqual(page.count('[!['), 3)
-            self.assertIn(downloads.VERSION, page)
             if '/releases/download/' not in page:
                 self.assertEqual(page, downloads.render(lang, {}))
                 self.assertNotIn('https://', page)
+            else:
+                # While a new version is being tested, keep the last public links live.
+                release = re.search(r'\((https://github\.com/[^)]+/releases)/tag/v(\d+\.\d+\.\d+)\)', page)
+                self.assertIsNotNone(release)
+                base, version = release.groups()
+                self.assertIn(release[0], home)
+                self.assertLessEqual(tuple(map(int, version.split('.'))),
+                                     tuple(map(int, downloads.VERSION.split('.'))))
+                targets = re.findall(r'\)\]\(([^)]+)\)', page)
+                links = re.findall(r'\((https://github\.com/[^)]+/releases/download/[^)]+)\)', home)
+                self.assertTrue(links)
+                self.assertEqual(links, [url for url in targets if url.startswith('https://')])
+                for url in links:
+                    self.assertTrue(url.startswith(f'{base}/download/v{version}/literature-thoughtboard-{version}-'))
+
+    def test_readme_links_follow_release_and_approved_platforms(self):
+        template = 'Before\n<!-- downloads:start -->\nold\n<!-- downloads:end -->\nAfter\n'
+        for lang in downloads.PAGES:
+            for platforms in (['macos'], ['windows'], ['macos', 'windows']):
+                links = downloads.published(self.repo, self.info, platforms)
+                home = downloads.update_readme(template, lang, links)
+                self.assertEqual(downloads.update_readme(home, lang, links), home)
+                self.assertEqual(home.replace(home.splitlines()[2], 'old'), template)
+                self.assertEqual(re.findall(r'\]\(([^)]+)\)', home),
+                                 [links['page']] + [links[p] for p in ('macos', 'macos', 'windows')
+                                                    if p in platforms])
+                label = '预发布版' if lang == 'zh' else 'Pre-release'
+                self.assertIn(label, home)
+                stable = downloads.published(self.repo, dict(self.info, prerelease=False), platforms)
+                self.assertNotIn(label, downloads.update_readme(home, lang, stable))
+
+    def test_refuse_to_overwrite_unexpected_readme_content(self):
+        links = downloads.published(self.repo, self.info, ['windows'])
+        block = '<!-- downloads:start -->\nold\n<!-- downloads:end -->'
+        for text in ['no markers', block * 2, block.replace('old', 'old\nnotes'),
+                     block.replace('downloads:end', 'missing')]:
+            with self.assertRaises(ValueError):
+                downloads.update_readme(text, 'en', links)
 
     def test_explicit_approval_single_dmg_and_exe(self):
         both = downloads.published(self.repo, self.info, ['macos', 'windows'])

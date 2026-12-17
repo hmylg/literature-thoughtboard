@@ -6,11 +6,11 @@ Choose **English** on the welcome screen or project home. On a board, choose **�
 
 Import the sample after switching to English to follow this guide. You can work offline without setting up an agent.
 
-## Install a candidate
+## Installation
 
-Download installers only from this project’s GitHub Releases page. Export a backup before upgrading.
+[Choose your Mac or Windows installer](DOWNLOAD.md). Download only from this project’s GitHub Releases page. Export a full `.thoughtpack` backup before upgrading.
 
-**macOS** · Open the DMG, drag Literature Thoughtboard into Applications, eject the disk image, and launch the installed copy. Use Spotlight to find **Literature Thoughtboard** or **文献工作板**. The universal app runs natively on Apple silicon (arm64) and Intel (x86_64). This candidate has an ad hoc signature and lacks Developer ID signing and notarization.
+**macOS** · Open the DMG, drag Literature Thoughtboard into Applications, eject the disk image, and launch the installed copy. Use Spotlight to find **Literature Thoughtboard** or **文献工作板**. The universal app runs natively on Apple silicon (arm64). It includes an Intel build (x86_64) that still needs a hardware test. The app has an ad hoc signature and lacks Developer ID signing and Apple notarization. If macOS blocks the app, keep protections enabled. You can [build from source](../../README.md#run-from-source) or wait for a notarized release.
 
 ![Mounted macOS image showing the app and Applications shortcut](images/install-macos.png)
 

@@ -8,17 +8,17 @@
 
 ## 安装
 
-0.1.4 为候选版。请只从本项目的 GitHub Releases 页面下载安装包。升级前建议先导出一份存档。
+[选择 Mac 或 Windows 安装包](DOWNLOAD.zh-CN.md)。请只从本项目的 GitHub Releases 页面下载。升级前请先导出一份完整的 `.thoughtpack` 存档。
 
 ### macOS
 
 打开 DMG，把 Literature Thoughtboard 拖入「应用程序」。遇到同名应用时，先退出旧版并核对版本。推出磁盘映像后，从「应用程序」启动。
 
-按 ⌘ 空格，输入「文献工作板」或「Literature Thoughtboard」均可找到同一应用。新安装后，请给系统一点时间建立索引。Apple 芯片会原生运行 arm64 版本，无需安装 Rosetta。Intel Mac 直接运行同一个包里的 x86_64 版本。
+按 ⌘ 空格，输入「文献工作板」或「Literature Thoughtboard」均可找到同一应用。新安装后，请给系统一点时间建立索引。Apple 芯片会原生运行 arm64 版本，无需安装 Rosetta。同一安装包还包含 x86_64 版本，尚未在 Intel Mac 上实测。
 
-![已挂载的 macOS 候选包，应用在左，Applications 在右](images/install-macos.png)
+![打开 Mac 安装包后，应用在左，Applications 在右](images/install-macos.png)
 
-映像含 Apple 芯片与 Intel 两种架构。当前为本地临时签名，未使用 Apple Developer ID，也未公证。若系统拦截，请保留保护设置，使用[源码构建](../../README.zh-CN.md#从源码启动)或等待可信发行包。
+当前使用临时签名，未使用 Apple Developer ID，也未公证。若系统拦截，请保留保护设置，使用[源码构建](../../README.zh-CN.md#从源码启动)或等待已公证的版本。
 
 ### Windows x64
 

@@ -5,7 +5,11 @@
 **Your thoughts. Your data. Your AI.**\
 **你的思想，你的数据，你的 AI。**
 
-[![下载文献思想工作板。选择 Mac 或 Windows 安装包，查看可用状态。](docs/public/images/thoughtboard-download-zh.svg)](docs/public/DOWNLOAD.zh-CN.md)
+[![下载文献思想工作板，选择 Mac 或 Windows 安装包并查看安装说明。](docs/public/images/thoughtboard-download-zh.svg)](docs/public/DOWNLOAD.zh-CN.md)
+
+<!-- downloads:start -->
+**[0.1.4 预发布版](https://github.com/hmylg/literature-thoughtboard/releases/tag/v0.1.4)** · [Mac (Apple 芯片) ↓ DMG](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-macos-universal.dmg) · [Mac (Intel) ↓ DMG](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-macos-universal.dmg) · [Windows x64 ↓ EXE](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-windows-x64-setup.exe)
+<!-- downloads:end -->
 
 文献思想工作板是一款本地优先、开源的桌面应用，用于整理文献和梳理思路。你可以把论文里的证据、自己的解释和仍待回答的问题放在同一张画布上，画出它们之间的联系，也可以邀请自己选择的 AI 智能体一起整理。
 
@@ -75,10 +79,10 @@
 
 ## 安装与启动
 
-**[选择 Mac 或 Windows 安装包](docs/public/DOWNLOAD.zh-CN.md)**，查看当前可用版本和验证状态。0.1.4 为候选版。请只从本项目的 GitHub Releases 页面下载安装包。
+**[选择安装包](docs/public/DOWNLOAD.zh-CN.md)**，或查看[图解安装步骤](docs/public/QUICKSTART.md#安装)。请只从本项目的 GitHub Releases 页面下载。升级前请先导出一份完整的 `.thoughtpack` 存档。
 
-- **macOS** · 通用 DMG 含 arm64 和 x86_64。打开 `*-macos-universal.dmg`，把应用拖入「应用程序」，推出磁盘映像后启动。可搜「文献工作板」或「Literature Thoughtboard」。已在 Apple 芯片 Mac 上验证原生运行，Intel 实机待测。当前使用本地临时签名，未做 Developer ID 签名和公证。
-- **Windows x64** · 运行 `*-windows-x64-setup.exe`，为当前用户安装，可从桌面或开始菜单启动。缺少 WebView2 时需要联网。升级、重装或卸载都不会删除你的项目、文献和图片。已在一台 Windows 11 电脑上实测安装、升级、重装和卸载，全新系统上的首次安装仍待测试。安装包目前没有代码签名，[遇到系统提示时先看这里](docs/public/DOWNLOAD.zh-CN.md#windows)。
+- **macOS** · 两个 Mac 入口下载的是同一个通用安装包。打开 DMG，把应用拖入「应用程序」，推出磁盘映像后启动。可搜「文献工作板」或「Literature Thoughtboard」。已在 Apple 芯片 Mac 上验证原生运行，Intel Mac 实机待测。当前使用临时签名，未做 Developer ID 签名和 Apple 公证。
+- **Windows x64** · 运行 EXE，为当前用户安装，从桌面或「开始」菜单启动。缺少 WebView2 时可能需要联网。升级、重装或卸载都不会删除你的项目、文献和图片。安装包尚未签名，[遇到系统提示时先看这里](docs/public/DOWNLOAD.zh-CN.md#windows)。
 
 [图解安装与常见问题](docs/public/QUICKSTART.md) · [构建与发布核对](docs/public/RELEASE.md)
 
