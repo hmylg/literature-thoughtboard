@@ -1670,6 +1670,9 @@ test('M4 wheel pans, pinch zooms and region handles resize only geometry with es
   expect(free.height).toBeCloseTo(b1.height, 1);
   await page.getByRole('button', { name: '撤销', exact: true }).click();
   await expect.poll(() => snapshot().data.regions[0].path).toBe(ratioPath);
+  // The CLI sees SQLite commit before React moves the handles. Hit the
+  // restored edge, not the previous position of the free-resize preview.
+  await expect(path).toHaveAttribute('d', ratioPath);
   expect(snapshot().data.cards).toEqual(before.data.cards);
   expect(snapshot().data.memberships).toEqual(before.data.memberships);
   handle = page.getByRole('button', { name: '缩放区域 e', exact: true });
@@ -1678,11 +1681,13 @@ test('M4 wheel pans, pinch zooms and region handles resize only geometry with es
   await page.mouse.down();
   await page.mouse.move(hb.x + 35, hb.y + 5, { steps: 5 });
   await page.mouse.up();
+  await expect.poll(() => snapshot().data.regions[0].path).not.toBe(ratioPath);
+  const committed = snapshot().data.regions[0].path;
+  await expect(path).toHaveAttribute('d', committed);
   await expect
     .poll(async () => (await bbox()).width)
     .toBeGreaterThan(b1.width + 30);
   expect((await bbox()).height).toBeCloseTo(b1.height, 1);
-  const committed = snapshot().data.regions[0].path;
   hb = (await handle.boundingBox())!;
   await page.mouse.move(hb.x + 5, hb.y + 5);
   await page.mouse.down();
@@ -1694,8 +1699,10 @@ test('M4 wheel pans, pinch zooms and region handles resize only geometry with es
   await page.reload();
   expect(snapshot().data.regions[0].path).toBe(committed);
   await page.getByRole('button', { name: '撤销', exact: true }).click();
+  await expect(path).toHaveAttribute('d', ratioPath);
   await page.getByRole('button', { name: '撤销', exact: true }).click();
   await expect.poll(() => snapshot().data.regions[0].path).toBe(region.path);
+  await expect(path).toHaveAttribute('d', region.path);
 });
 
 test('M4 title uses rich formatting in place and preserves it through restart', async ({

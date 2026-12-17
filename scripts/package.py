@@ -92,7 +92,7 @@ ConvertTo-Json -InputObject $found -Compress
                  env=dict(env, THOUGHTBOARD_SHORTCUT_NAME=APP + '.lnk'), capture=True)
     found = json.loads(result)
     if not present:
-        check(not found, 'Unexpected existing desktop or Start menu shortcut')
+        check(not found, f'Unexpected existing desktop or Start menu shortcut: {found!a}')
         return
     check(set(found) == {'DesktopDirectory', 'Programs'}, 'Expected desktop and Start menu shortcuts')
     expected = install / BIN
@@ -213,6 +213,33 @@ def mac_dmg(app, target, scratch, env):
     print('Verified ad-hoc universal DMG, detached volume and tested the installed copy.')
 
 
+def windows_registered():
+    import winreg
+    key = rf'Software\Microsoft\Windows\CurrentVersion\Uninstall\{APP}'
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key):
+            return True
+    except FileNotFoundError:
+        return False
+
+
+def wait_for_windows_uninstall(install):
+    # The NSIS child removes the files first, then the links, then the
+    # current-user uninstall key. Directory removal alone is too early.
+    deadline = time.monotonic() + 45
+    while True:
+        try:
+            files = any(install.iterdir())
+        except FileNotFoundError:
+            files = False
+        registered = windows_registered()
+        if not files and not registered:
+            return
+        check(time.monotonic() < deadline,
+              f'Uninstall did not finish (files={files}, registered={registered})')
+        time.sleep(0.25)
+
+
 def windows_install(setup, scratch, env, expected_binaries):
     # NSIS registers an uninstaller under the current user. Never install or
     # uninstall on a developer machine as part of a local package build.
@@ -220,7 +247,10 @@ def windows_install(setup, scratch, env, expected_binaries):
           and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted',
           'Automatic NSIS lifecycle checks require a disposable GitHub-hosted Windows runner')
     check(not (Path(os.environ['LOCALAPPDATA']) / APP).exists(), 'An installation already exists')
-    install = scratch / 'Program 示例'
+    check(not windows_registered(), 'An uninstall entry already exists')
+    # Pass the long path to NSIS even when TEMP uses an 8.3 alias. The
+    # uninstaller compares shortcut targets to its own install path as text.
+    install = scratch.resolve(strict=True) / 'Program 示例'
     check(not install.exists(), 'Choose an unused NSIS CI path')
     cli = ROOT / 'target/debug/thoughtboard-cli.exe'
     # On this disposable runner, use the application's actual default directory.
@@ -241,23 +271,15 @@ def windows_install(setup, scratch, env, expected_binaries):
         print('Checking NSIS', step, flush=True)
         subprocess.run(nsis_command(setup, install), executable=setup, shell=False,
                        cwd=ROOT, env=env, check=True, timeout=360)
+        check(windows_registered(), 'Missing current-user uninstall entry')
         for name, expected_hash in expected_binaries.items():
             check(digest(install / name) == expected_hash, f'Installed executable mismatch: {name}')
         check_shortcuts(install, True, env)
         verify_install(install, install, scratch, env)
 
     def uninstall_and_check(before):
-        # NSIS returns before its temporary child finishes removing the files.
         run(install / 'uninstall.exe', '/S', env=env)
-        deadline = time.monotonic() + 45
-        while install.exists():
-            try:
-                if not any(install.iterdir()):
-                    break
-            except FileNotFoundError:
-                break
-            check(time.monotonic() < deadline, 'Uninstall left application files behind')
-            time.sleep(0.25)
+        wait_for_windows_uninstall(install)
         check_shortcuts(install, False, env)
         check(snapshot() == before, 'Uninstall changed existing data')
 

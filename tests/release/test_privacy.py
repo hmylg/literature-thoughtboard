@@ -226,8 +226,12 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(args[-1], 'snapshot')
             return json.dumps({'data': {'cards': list(range(6))}}).encode()
 
+        def registered():
+            return bool(steps and steps[-1] in ('clean', 'returning'))
+
         env = dict(LOCALAPPDATA=str(self.root), GITHUB_ACTIONS='true', RUNNER_ENVIRONMENT='github-hosted')
         with patch.dict(os.environ, env), patch.object(package, 'WINDOWS', True), \
+                patch.object(package, 'windows_registered', side_effect=registered), \
                 patch.object(package, 'run', side_effect=command), \
                 patch.object(package.subprocess, 'run') as setup, \
                 patch.object(package, 'verify_install') as probe, \
@@ -235,6 +239,9 @@ class ReleaseTests(unittest.TestCase):
             setup.side_effect = lambda *a, **kw: steps.append('returning' if library.exists() else 'clean')
             args = (self.root / 'fixture.exe', self.root, {}, {})
             with patch.dict(os.environ, RUNNER_ENVIRONMENT='self-hosted'), self.assertRaises(RuntimeError):
+                package.windows_install(*args)
+            with patch.object(package, 'windows_registered', return_value=True), \
+                    self.assertRaisesRegex(RuntimeError, 'uninstall entry already exists'):
                 package.windows_install(*args)
             setup.assert_not_called()
             with contextlib.redirect_stdout(io.StringIO()):
@@ -245,6 +252,22 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'fresh default library'):
                 package.windows_install(*args)
             self.assertEqual(setup.call_count, 3)
+
+    def test_nsis_waits_for_unregistration_even_when_the_directory_is_gone(self):
+        install = self.root / 'Program 示例'
+        with patch.object(package, 'windows_registered', side_effect=[True, False]), \
+                patch.object(package.time, 'sleep') as pause:
+            package.wait_for_windows_uninstall(install)
+            pause.assert_called_once()
+
+        for registered in (True, False):
+            if not registered:
+                self.write('Program 示例/' + package.BIN, b'leftover')
+            with self.subTest(registered=registered), \
+                    patch.object(package, 'windows_registered', return_value=registered), \
+                    patch.object(package.time, 'monotonic', side_effect=[0, 46]), \
+                    self.assertRaisesRegex(RuntimeError, 'Uninstall did not finish'):
+                package.wait_for_windows_uninstall(install)
 
     def test_shortcuts_need_both_links_to_the_installed_gui_and_clean_uninstall(self):
         target = self.write('安装 程序/' + package.BIN, b'GUI')
