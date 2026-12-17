@@ -251,7 +251,7 @@ class ReleaseTests(unittest.TestCase):
         other = self.write('安装 程序/' + package.MCP, b'MCP')
         links = dict(DesktopDirectory=str(target), Programs=str(target))
         with patch.object(package, 'run') as shell:
-            shell.return_value = json.dumps(links).encode()
+            shell.return_value = json.dumps(links, ensure_ascii=False).encode('utf-8')
             package.check_shortcuts(target.parent, True, {})
             self.assertEqual(shell.call_args.kwargs['env']['THOUGHTBOARD_SHORTCUT_NAME'],
                              'Literature Thoughtboard.lnk')
@@ -262,6 +262,17 @@ class ReleaseTests(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     package.check_shortcuts(target.parent, True, {})
             package.check_shortcuts(target.parent, False, {})
+
+    def test_shortcuts_reject_damaged_paths_and_a_different_install_with_the_same_name(self):
+        target = self.write('Program 示例/' + package.BIN, b'GUI')
+        other = self.write('Program backup/' + package.BIN, b'GUI')
+        links = dict(DesktopDirectory=str(target), Programs=str(target))
+        for folder in links:
+            for wrong in (str(target).replace('示例', '??'), str(other), package.BIN, None):
+                result = json.dumps({**links, folder: wrong}, ensure_ascii=False).encode('utf-8')
+                with self.subTest(folder=folder, wrong=wrong), patch.object(package, 'run', return_value=result):
+                    with self.assertRaisesRegex(RuntimeError, f'Incorrect shortcut target in {folder}'):
+                        package.check_shortcuts(target.parent, True, {})
 
     def test_vite_outputs_keep_only_the_reviewed_public_files(self):
         approved = {'apps/desktop/public/guide/index.html': b'guide'}

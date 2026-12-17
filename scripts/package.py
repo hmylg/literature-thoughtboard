@@ -69,18 +69,21 @@ def nsis_command(setup, install):
 
 def check_shortcuts(install, present, env):
     # Resolve the current user's actual shell folders, including redirected desktops.
-    # Read the .lnk targets without launching the GUI or saving the shortcut objects.
+    # Read existing links through the Windows Shell. WScript.Shell can lose
+    # characters outside the active code page in a path such as "Program 示例".
     command = r"""
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
-$shell = New-Object -ComObject WScript.Shell
+$shell = New-Object -ComObject Shell.Application
 $found = @{}
 foreach ($folder in 'DesktopDirectory', 'Programs') {
     $dir = [System.Environment]::GetFolderPath($folder)
     if (!$dir) { throw "Missing shell folder $folder" }
     $path = Join-Path $dir $env:THOUGHTBOARD_SHORTCUT_NAME
     if (Test-Path -LiteralPath $path -PathType Leaf) {
-        $found[$folder] = $shell.CreateShortcut($path).TargetPath
+        $item = $shell.NameSpace($dir).ParseName($env:THOUGHTBOARD_SHORTCUT_NAME)
+        if (!$item -or !$item.IsLink) { throw "Invalid shortcut in $folder" }
+        $found[$folder] = $item.GetLink.Path
     }
 }
 ConvertTo-Json -InputObject $found -Compress
@@ -92,9 +95,11 @@ ConvertTo-Json -InputObject $found -Compress
         check(not found, 'Unexpected existing desktop or Start menu shortcut')
         return
     check(set(found) == {'DesktopDirectory', 'Programs'}, 'Expected desktop and Start menu shortcuts')
+    expected = install / BIN
     for location, target in found.items():
-        check(target and Path(target).is_file() and Path(target).samefile(install / BIN),
-              f'Incorrect shortcut target in {location}')
+        check(isinstance(target, str) and Path(target).is_absolute()
+              and Path(target).is_file() and Path(target).samefile(expected),
+              f'Incorrect shortcut target in {location}: expected {str(expected)!a}, got {target!a}')
     print('Verified desktop and Start menu shortcuts to the installed application.')
 
 
