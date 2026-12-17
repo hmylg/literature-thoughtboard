@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="图解：在文献思想工作板里一键把资料库连接到 Claude Code、Codex 或 Antigravity。">
+  <meta name="color-scheme" content="light">
+  <title>一键连接智能体｜文献思想工作板</title>
+  <style>
+    :root{--paper:#f6f5f0;--surface:#fffefa;--ink:#202e32;--muted:#59686c;--line:#d7ded9;--green:#245b50;--mint:#e4eee7;--warm:#f4e5cf;--ochre:#765020;--radius:18px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:24px}
+    body{margin:0;padding-left:228px;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+    a{color:var(--green);text-underline-offset:4px}
+    a:focus-visible,summary:focus-visible{outline:3px solid #a26f30;outline-offset:4px}
+    h1,h2,h3,p{margin:0}
+    h1,h2,h3{line-height:1.35;letter-spacing:-.02em}
+    h1{font-size:clamp(26px,3vw,40px);font-weight:650}
+    h2{font-size:clamp(23px,2.6vw,30px);font-weight:650}
+    h3{font-size:18px;font-weight:620}
+    p+p{margin-top:12px}
+    code{font-family:ui-monospace,Consolas,monospace;font-size:.85em;overflow-wrap:anywhere;background:rgba(36,91,80,.07);padding:2px 5px;border-radius:4px}
+    .container{width:min(1000px,calc(100% - 72px));margin:0 auto}
+    .toc{position:fixed;inset:0 auto 0 0;width:228px;height:100dvh;padding:28px 18px;background:#edf0e9;border-right:1px solid var(--line);overflow-y:auto;z-index:10}
+    .toc-title{font-size:13px;color:var(--green);font-weight:650;letter-spacing:.1em;margin:0 10px 22px}
+    .toc a{display:flex;align-items:baseline;gap:12px;min-height:44px;padding:10px;border-radius:8px;text-decoration:none;font-size:13px;color:var(--muted);line-height:1.6}
+    .toc a:hover,.toc a[aria-current="location"]{background:#dce8dd;color:var(--green)}
+    .toc a[aria-current="location"]{font-weight:650;box-shadow:inset 3px 0 var(--green)}
+    .toc-number{font-size:11px;flex-shrink:0;font-variant-numeric:tabular-nums}
+    .toc-caption{font-size:11px;color:var(--muted);margin:24px 10px 0;line-height:1.9}
+    .hero{padding:30px 0}
+    .eyebrow{color:var(--green);font-size:13px;font-weight:650;letter-spacing:.15em;margin-bottom:16px}
+    .hero h1 span{color:var(--green)}
+    .meta{font-size:13px;color:var(--muted);margin-top:18px}
+    .abstract{margin-top:28px;border-top:2px solid var(--green);border-bottom:1px solid var(--line);padding:20px 0}
+    .abstract h2{font-size:16px;letter-spacing:.12em;margin-bottom:10px}
+    .abstract p{color:#3c4e50}
+    main section{padding:46px 0;border-bottom:1px solid var(--line)}
+    .section-head{display:grid;grid-template-columns:48px 1fr;gap:16px;margin-bottom:24px}
+    .section-num{font-size:13px;letter-spacing:.12em;color:var(--green);padding-top:7px}
+    .section-head p{color:var(--muted);margin-top:10px;max-width:780px}
+    .inset{margin-left:64px}
+    .steps{list-style:none;padding:0;margin:0;display:grid;gap:34px}
+    .step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+    .step-text .badge{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fffefa;font-size:14px;font-weight:650;margin-bottom:12px}
+    .step-text h3{margin-bottom:8px}
+    .step-text p{font-size:15px;color:#425356}
+    .step-text ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}
+    figure{margin:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+    figure img{display:block;width:100%;height:auto;border-radius:6px}
+    figcaption{font-size:12px;color:var(--muted);padding:8px 4px 0;line-height:1.7}
+    .chat{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px;display:grid;gap:10px;font-size:14px}
+    .bubble{max-width:88%;padding:10px 14px;border-radius:12px;line-height:1.7}
+    .bubble.you{justify-self:end;background:var(--green);color:#fffefa;border-bottom-right-radius:4px}
+    .bubble.ai{justify-self:start;background:#eef2ec;color:#2d3e40;border-bottom-left-radius:4px}
+    .bubble.ai .tool{display:block;font-size:11px;color:var(--green);letter-spacing:.05em;margin-bottom:4px}
+    .mock-label{font-size:11px;color:var(--ochre);letter-spacing:.08em}
+    .note{padding:15px 18px;border-left:3px solid #a3b9aa;background:#edf1e9;font-size:14px;color:#3e514a;margin-top:18px}
+    .note.warm{border-color:#bd985e;background:#f4eadb;color:#644b29}
+    table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+    caption{text-align:left;color:var(--muted);font-size:12px;margin-bottom:10px}
+    th,td{text-align:left;vertical-align:top;padding:13px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+    th{background:var(--mint);font-size:13px}
+    td{color:var(--muted)}
+    td:first-child{color:var(--ink);font-weight:620}
+    .boundary{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .boundary article{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:20px 22px}
+    .boundary article.key{background:var(--mint);border-color:#b8cec0}
+    .boundary small{display:block;font-size:11px;letter-spacing:.08em;color:var(--green);margin-bottom:6px}
+    .boundary p{font-size:14px;color:var(--muted);margin-top:8px}
+    .done-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+    .done-list li{border-top:2px solid var(--line);padding-top:12px;font-size:14px;color:var(--muted)}
+    .done-list b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
+    .faq details{border-top:1px solid var(--line)}
+    .faq details:last-child{border-bottom:1px solid var(--line)}
+    .faq summary{cursor:pointer;list-style:none;font-size:15px;font-weight:600;padding:15px 30px 15px 0;position:relative}
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary::after{content:"＋";position:absolute;right:2px;color:var(--green)}
+    .faq details[open] summary::after{content:"－"}
+    .faq details p{font-size:14px;color:var(--muted);padding:0 28px 16px 0}
+    footer{padding:30px 0 48px;font-size:12px;color:var(--muted)}
+    @media(max-width:1100px){body{padding-left:194px}.toc{width:194px;padding:24px 12px}.inset{margin-left:0}}
+    @media(max-width:860px){.step{grid-template-columns:1fr;gap:14px}.boundary,.done-list{grid-template-columns:1fr}}
+    @media(max-width:800px){body{padding-left:62px}.toc{width:62px;padding:18px 6px}.toc-title{font-size:11px;letter-spacing:0;margin:0 0 16px;text-align:center}.toc a{justify-content:center;padding:12px 0}.toc-number{font-size:13px}.toc-name,.toc-caption{display:none}.container{width:calc(100% - 32px)}.section-head{grid-template-columns:28px 1fr;gap:10px}}
+    @media(max-width:540px){body{font-size:15px}.hero{padding:32px 0 20px}th,td{padding:10px 6px;font-size:12px}}
+    @media print{body{padding-left:0;background:#fff}.toc{display:none}.inset{margin-left:0}.step,figure{break-inside:avoid}.faq details p{display:block}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+      .gap-10 { margin-top: 10px; }
+    .gap-14 { margin-top: 14px; }
+    .gap-16 { margin-top: 16px; }
+    .col-scope { width: 22%; }
+    .quick{margin-top:28px;padding:22px;border:1px solid #b8cec0;border-radius:var(--radius);background:var(--mint)}
+    .quick h2{font-size:20px;margin-bottom:4px}
+    .quick-sub{font-size:14px;color:var(--muted)}
+    .quick ol{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .quick li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+    .quick li p{font-size:14px;line-height:1.7;color:var(--ink)}
+    .quick li p b{color:var(--green)}
+    .quick li img{display:block;width:100%;height:clamp(118px,17vh,164px);object-fit:contain;border-radius:6px;border:1px solid var(--line);background:#fff}
+    .quick li a:hover img{border-color:var(--green)}
+    .quick li:first-child img{object-fit:cover;object-position:right center}
+    .quick-more{font-size:13px;color:var(--muted);margin-top:14px}
+    @media(max-width:860px){.quick ol{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <nav class="toc" aria-label="常驻目录">
+    <p class="toc-title">目录</p>
+    <a href="#quick" title="速览" aria-current="location"><span class="toc-number">00</span><span class="toc-name">速览</span></a>
+    <a href="#steps" title="三步详解"><span class="toc-number">01</span><span class="toc-name">三步详解</span></a>
+    <a href="#scope" title="选哪个范围"><span class="toc-number">02</span><span class="toc-name">选哪个范围</span></a>
+    <a href="#boundary" title="安全边界"><span class="toc-number">03</span><span class="toc-name">安全边界</span></a>
+    <a href="#behind" title="应用替你做了什么"><span class="toc-number">04</span><span class="toc-name">应用替你做了什么</span></a>
+    <a href="#manual" title="手动方式"><span class="toc-number">05</span><span class="toc-name">手动方式</span></a>
+    <a href="#other" title="其他智能体"><span class="toc-number">06</span><span class="toc-name">其他智能体</span></a>
+    <a href="#first" title="第一句话"><span class="toc-number">07</span><span class="toc-name">第一句话</span></a>
+    <a href="#faq" title="常见问题"><span class="toc-number">08</span><span class="toc-name">常见问题</span></a>
+    <p class="toc-caption">截图来自自动化测试中的真实界面，使用虚构示例库和临时文件夹。</p>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <p class="eyebrow">文献思想工作板 · 智能体连接</p>
+      <h1>用 <span>Claude Code</span>、<span>Codex</span> 或 <span>Antigravity</span> 连接工作板</h1>
+      <section class="quick" id="quick" aria-labelledby="quick-title">
+        <h2 id="quick-title">三步速览，一分钟连上</h2>
+        <p class="quick-sub">点击图片查看对应步骤。Mac 用户在访达选中文件夹，按 <kbd>⌥⌘C</kbd> 复制完整路径。</p>
+        <ol>
+          <li>
+            <a href="#grant"><img src="img/guide-1-toolbar.png" alt="查看如何打开「连接智能体」并为项目授权"></a>
+            <p><b>①</b> 在「连接智能体」中把要用的项目改成<b>只读</b>，点「保存项目授权」。</p>
+          </li>
+          <li>
+            <a href="#configure"><img src="img/guide-2-choose.png" alt="查看如何选择客户端和项目文件夹"></a>
+            <p><b>②</b> 选好客户端，填入你用它打开的<b>项目文件夹</b>，点「一键配置」。</p>
+          </li>
+          <li>
+            <a href="#confirm"><img src="img/guide-3-result.png" alt="查看如何确认连接和检查配置结果"></a>
+            <p><b>③</b> 在该文件夹<b>新开对话</b>，说「列出 thoughtboard 获准的项目」，核对项目名。</p>
+          </li>
+        </ol>
+        <p class="quick-more">使用其他客户端？看<a href="#other">第 06 节</a>。连不上？看<a href="#faq">常见问题</a>。</p>
+      </section>
+      <p class="meta">图中以 Windows 上的 Claude Code 为例。Mac 的操作步骤相同，手动配置时选择「终端命令」。</p>
+      <div class="abstract" id="abstract">
+        <h2>摘要</h2>
+        <p>在应用右上角的「···」菜单里打开「连接智能体」，先决定哪些项目开放给智能体（不开放 / 只读 / 可编辑），再选客户端和范围，点「一键配置」。应用会替你写好客户端的配置文件：先备份，只改 thoughtboard 这一项，写完再读一遍核对。然后<strong>新开一个对话</strong>，说「列出 thoughtboard 获准的项目」，看到项目名就是连上了。</p>
+        <p>默认只为一个项目文件夹配置，其他项目的对话不受影响。真正决定智能体能读、能改什么的，是应用里的项目授权，而不是配置写在哪里。</p>
+      </div>
+    </header>
+
+    <main>
+      <section id="steps">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <div>
+            <h2>三步详解</h2>
+            <p>整个过程不需要找文件、不需要编辑 JSON，也不需要运行别人发来的命令。</p>
+          </div>
+        </div>
+        <ol class="steps inset">
+          <li class="step" id="grant">
+            <div class="step-text">
+              <span class="badge">1</span>
+              <h3>打开「连接智能体」，选择开放哪些项目</h3>
+              <p>点右上角的「···」（更多操作），选「连接智能体」，会打开设置窗口。每个项目一行，默认是「不开放」。项目首页右上角也有同名按钮。</p>
+              <ul>
+                <li><b>只读</b>：智能体可以查看想法、文献和出处。</li>
+                <li><b>可编辑</b>：还可以新建或修改卡片；每次修改都能在应用里撤销。</li>
+              </ul>
+              <p class="gap-10">改完点「保存项目授权」，下一次智能体请求立即生效。</p>
+              <p class="gap-10">从项目文件恢复出来的副本，一开始都是「不开放」，要在这里重新选。同名的项目后面会带一段短标识，方便分清是哪一份。</p>
+            </div>
+            <figure>
+              <img src="img/guide-1-toolbar.png" alt="应用右上角「···」菜单展开，其中有「连接智能体」" loading="lazy">
+              <img src="img/guide-0-dialog.png" alt="连接智能体窗口：上方是项目授权下拉框，下方是一键连接区域" class="gap-10" loading="lazy">
+              <figcaption>上：工具栏最右侧的入口。下：打开后的窗口，示例项目已选为「只读」，尚未保存。</figcaption>
+            </figure>
+          </li>
+          <li class="step" id="configure">
+            <div class="step-text">
+              <span class="badge">2</span>
+              <h3>选客户端和范围，点「一键配置」</h3>
+              <p>选择 Claude Code、Codex 或 Antigravity。推荐保留<strong>只在一个项目文件夹</strong>，填入你在客户端打开的文件夹路径。</p>
+              <ul>
+                <li>Windows 可从资源管理器的地址栏复制路径。Mac 可在访达中选中文件夹，按 <kbd>⌥ Option</kbd> + <kbd>⌘ Command</kbd> + <kbd>C</kbd> 复制完整路径，再粘贴到输入框里。</li>
+                <li>想让所有对话都能用，选「所有文件夹」。先完全退出正在配置的客户端。Windows 可从托盘退出，Mac 可在客户端按 <kbd>⌘Q</kbd>。</li>
+              </ul>
+            </div>
+            <figure>
+              <img src="img/guide-2-choose.png" alt="一键连接区域：客户端选择 Claude Code，范围选中「只在一个项目文件夹（推荐）」，已填写文件夹路径" loading="lazy">
+              <figcaption>默认范围只影响这个文件夹里新开的对话。</figcaption>
+            </figure>
+          </li>
+          <li class="step" id="confirm">
+            <div class="step-text">
+              <span class="badge">3</span>
+              <h3>看结果，新开一个对话确认</h3>
+              <p>窗口会列出写了哪些文件、原文件备份在哪里。如果有需要注意的情况（例如发现另一份被隔离的资料库），会用橙色提示单独标出来。</p>
+              <p>使用 Antigravity 时，在同一个工作区刷新 <b>MCP Servers</b> 或重启客户端。然后<strong>新开一个对话</strong>，请它调用工具。</p>
+              <p><code>列出 thoughtboard 获准的项目</code></p>
+              <p>回答里出现你开放的项目名，就说明连上了。回到「连接智能体」窗口点「刷新客户端记录」，也能看到这次请求。</p>
+              <p>窗口底部的「连接状态」分三行，各管一件事：</p>
+              <ul>
+                <li><b>本地组件</b>：点「检查本地连接」后显示工具数量，只说明应用自带的组件能用。</li>
+                <li><b>客户端访问</b>：哪个客户端最近来请求过，用来确认它真的连上了。</li>
+                <li><b>已保存授权</b>：现在开放了哪些项目。</li>
+              </ul>
+              <p class="gap-10">如果智能体说「没有获准的项目」（列出 0 个），通常是还没有把项目设成「只读」并保存。窗口里会出现「前往项目授权」按钮带你回去。</p>
+            </div>
+            <div>
+              <figure>
+                <img src="img/guide-3-result.png" alt="配置结果：两个文件已更新，并列出备份路径，最后一行提示新开对话确认连接" loading="lazy">
+                <figcaption>结果区。路径是测试用的临时文件夹。</figcaption>
+              </figure>
+              <div class="chat gap-14" aria-label="新对话中确认连接的示意">
+                <span class="mock-label">示意 · 非截图</span>
+                <div class="bubble you">列出 thoughtboard 获准的项目</div>
+                <div class="bubble ai"><span class="tool">调用 thoughtboard · 列出工作空间</span>目前开放给我的项目有 1 个：「微波机制研究 · 虚构示例」（只读）。要从哪个画板开始看？</div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="scope">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <div>
+            <h2>选哪个范围？</h2>
+            <p>范围决定 thoughtboard 工具出现在哪些对话里。以后随时可以回来换一种。</p>
+          </div>
+        </div>
+        <div class="inset">
+          <table>
+            <caption>两种范围对比</caption>
+            <thead><tr><th class="col-scope">范围</th><th>适合</th><th>应用会写入</th></tr></thead>
+            <tbody>
+              <tr><td>只在一个项目文件夹（推荐）</td><td>只想在某个论文或研究项目里让智能体读资料；其他项目的对话保持干净。</td><td>Claude Code：该文件夹的 <code>.mcp.json</code>，以及启用它的 <code>.claude/settings.local.json</code>。<br>Codex：该文件夹的 <code>.codex/config.toml</code>。<br>Antigravity 使用该文件夹的 <code>.agents/mcp_config.json</code>。</td></tr>
+              <tr><td>所有文件夹</td><td>在很多文件夹里都要用资料库。</td><td>Claude Code：用户目录的 <code>.claude.json</code>。<br>Codex：用户目录下的 <code>.codex/config.toml</code>。自定 <code>CODEX_HOME</code> 时使用该目录。<br>Antigravity 使用用户目录下的 <code>.gemini/config/mcp_config.json</code>。</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Claude 桌面版的 Code 页签不会弹窗询问「是否启用项目里的连接」，所以项目范围下应用会同时写好启用设置。这个启用文件不能由智能体自己写（会被当作修改自身权限而拦下），只能由应用或你本人来写。</p>
+        </div>
+      </section>
+
+      <section id="boundary">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <div>
+            <h2>安全边界在哪里</h2>
+            <p>配置写在项目里还是用户目录，只决定「在哪些对话里出现」。能不能看、能不能改，由应用说了算。</p>
+          </div>
+        </div>
+        <div class="boundary inset">
+          <article class="key">
+            <small>真正的边界</small>
+            <h3>项目授权 + 可编辑开关</h3>
+            <p>每个项目单独选择不开放、只读或可编辑。每个请求都会重新检查，改了立即生效，不需要重新配置。即使配置出现在所有对话里，未开放的项目依然读不到。</p>
+          </article>
+          <article>
+            <small>只是可见范围</small>
+            <h3>配置文件的位置</h3>
+            <p>项目范围让其他项目的对话里不出现 thoughtboard 工具，减少干扰和无关上下文；它本身不是权限控制。</p>
+          </article>
+        </div>
+        <p class="note warm inset">配置命令由应用生成，因为只有应用知道组件和资料库的准确位置。不要运行智能体、网页或邮件里给你的同类命令——「AI 给代码、我粘进 PowerShell」这个习惯，正是提示注入最容易利用的地方。</p>
+      </section>
+
+      <section id="behind">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <div>
+            <h2>点下按钮后，应用替你做了什么</h2>
+            <p>你的配置文件里可能还有其他工具的设置。应用只动 thoughtboard 这一项，其他内容逐字保留。</p>
+          </div>
+        </div>
+        <ul class="done-list inset">
+          <li><b>先备份</b>原文件在同一文件夹，文件名后加 <code>.thoughtboard-backup-时间-唯一编号</code>。Mac 会保留原配置的文件权限。</li>
+          <li><b>只改一项</b>新增或替换 thoughtboard，其他键的内容、顺序、缩进和换行都不变。</li>
+          <li><b>写完核对</b>重新读取并解析；不一致就自动还原备份，并告诉你原因。</li>
+          <li><b>不碰坏文件</b>原文件本身格式有错时，应用不会覆盖它，而是提示你先处理。</li>
+          <li><b>重复点没关系</b>已经配置好时显示「无需修改」，不会产生新备份。</li>
+          <li><b>防止被改回</b>写「所有文件夹」配置后会等片刻再读一次；若被正在运行的客户端改回，会提示你退出后再点。</li>
+        </ul>
+      </section>
+
+      <section id="manual">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <div>
+            <h2>手动方式</h2>
+            <p>窗口底部的「手动方式」可以展开。一般不需要用到。</p>
+          </div>
+        </div>
+        <div class="step inset">
+          <div class="step-text">
+            <p>Mac 显示「终端命令」，Windows 显示「PowerShell 命令」。将应用生成的整行命令复制到对应的终端，可以完成和「一键配置」相同的操作。</p>
+            <p><b>配置文本</b>：给需要自己合并配置的人参考，例如 Claude 桌面聊天（不是 Code 页签）的 <code>claude_desktop_config.json</code>。</p>
+            <p>换了应用安装位置或资料库位置后，请重新点一次「一键配置」。</p>
+          </div>
+          <figure>
+            <img src="img/guide-4-manual.png" alt="展开后的手动方式：一段 PowerShell 命令、复制命令和复制配置的按钮，以及 JSON 配置文本" loading="lazy">
+            <figcaption>命令和配置都由应用根据当前资料库生成。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="other">
+        <div class="section-head">
+          <span class="section-num">06</span>
+          <div>
+            <h2>其他智能体</h2>
+            <p>WorkBuddy、DeepSeek Harness 等能启动本机程序的客户端，或者你自己写的客户端，也可以连。</p>
+          </div>
+        </div>
+        <div class="inset">
+          <ol>
+            <li>先在窗口上方给要用的项目选好「只读」或「可编辑」，并保存。</li>
+            <li>「客户端」下拉框选「其他智能体 / 自建客户端」，再选具体产品。</li>
+            <li>点「复制给智能体的连接说明」，粘贴到那个客户端的对话里，让它按说明自己配置。说明里的程序位置来自你这台电脑上的安装，不要转发给别人。</li>
+            <li>配置好后新开对话，让它「列出获准的项目」。看到项目名就是连上了。</li>
+          </ol>
+          <p class="note">这份说明默认只读。需要让它修改内容时，才勾选允许编辑，并且在上方把具体项目设成「可编辑」。两处都开了才能写。</p>
+        </div>
+      </section>
+
+      <section id="first">
+        <div class="section-head">
+          <span class="section-num">07</span>
+          <div>
+            <h2>连上之后，第一句可以这样说</h2>
+            <p>窗口底部也有这句提示。区域引用在区域菜单里点「复制引用给智能体」得到。</p>
+          </div>
+        </div>
+        <div class="chat inset" aria-label="建议的第一句话">
+          <span class="mock-label">示意 · 可直接复制</span>
+          <div class="bubble you">列出获准的项目，再读取我给出的区域引用。按判断、支持、反证和待核出处整理。先预演并列出涉及的项目、卡片和改动，等我确认后再写入。</div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="section-head">
+          <span class="section-num">08</span>
+          <div><h2>常见问题</h2></div>
+        </div>
+        <div class="faq inset">
+          <details><summary>配置完了，但对话里没有 thoughtboard 工具</summary><p>连接只在对话开始时加载，请新开一个对话。项目范围下，这个对话必须是在你填写的那个文件夹里打开的。仍然没有时，回到窗口点「检查本地连接」，确认本地组件可用。</p></details>
+          <details><summary>提示「写入后被客户端改回」</summary><p>Claude / Codex 运行时会用内存里的设置覆盖用户目录的配置文件。请完全退出客户端后再点一次。Windows 检查任务栏右下角的托盘，Mac 可在客户端按 <kbd>⌘Q</kbd> 退出。原文件的备份仍在同一文件夹。</p></details>
+          <details><summary>Antigravity 里找不到 thoughtboard</summary><p>确认打开的工作区和填写的文件夹一致，刷新 MCP Servers，检查 thoughtboard 是否停用或限用了部分工具。旧版客户端显示其他路径时，展开「手动方式」，只合并 <code>mcpServers</code> 下的 <code>thoughtboard</code> 项，保留原有服务与权限限制。请勿把配置文件和备份提交到 Git。</p></details>
+          <details><summary>Codex 没有加载项目里的配置</summary><p>Codex 只读取「受信任」文件夹里的项目配置。第一次在 Codex 打开这个文件夹时，请选择信任。应用不会替你修改信任设置，因为信任会让 Codex 在该文件夹里获得更多权限。</p></details>
+          <details><summary>提示「发现另一份被隔离的资料库副本」</summary><p>Claude 桌面版是 Windows 打包应用。从它里面启动的程序第一次在 AppData 下新建文件夹时，Windows 会把这个文件夹悄悄放进 Claude 的私有目录，普通桌面上的程序看不到。所以请总是从开始菜单或桌面图标打开文献思想工作板，而不是在 Claude 里启动它。看到这条提示时，智能体读到的可能不是你眼前这份资料库。</p></details>
+          <details><summary>智能体说没有获准的项目</summary><p>在「连接智能体」窗口把项目设成「只读」或「可编辑」，点「保存项目授权」，再让它重新列出项目。从项目文件恢复出来的副本默认不开放，换了电脑或恢复之后都要重新开放一次。</p></details>
+          <details><summary>换了资料库或恢复了副本，以前复制的区域引用用不了</summary><p>区域引用指向某一份资料库里的某个区域。恢复出的副本是新的一份，请在新副本里重新复制引用。</p></details>
+          <details><summary>怎样撤销连接？</summary><p>最简单的是把项目授权改回「不开放」，立即生效。如果想彻底移除，可以删掉配置文件里的 thoughtboard 一项，或用应用留下的备份文件替换回去。</p></details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>这页图解随应用一起安装，在「连接智能体」窗口里点「看图解步骤」即可打开。配置、权限和排错方法见源码中的 <code>docs/public/AGENT_GUIDE.md</code>。</p>
+    </footer>
+  </div>
+  <script src="toc.js"></script>
+</body>
+</html>

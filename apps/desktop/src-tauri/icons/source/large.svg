@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Large sizes (128 px and up). Built into icon.png / .ico / .icns by scripts/make-icons.mjs.
+       Off-white base with transparent corners, green tile, a region holding two
+       thought cards: the upper card belongs to two regions (two colour bars),
+       the lower to one. -->
+  <rect width="1024" height="1024" rx="236" fill="#f4f1ea"/>
+  <g transform="translate(78 78) scale(8.68)">
+    <rect width="100" height="100" rx="22" fill="#2f6f62"/>
+    <path d="M12 40 C12 21 29 12 48 14 C71 10 90 25 88 46 C92 68 81 88 58 87 C35 92 10 75 12 40Z" fill="#3d8475"/>
+    <rect x="22" y="24" width="38" height="29" rx="5" fill="#fbfaf5"/>
+    <path d="M22 29 a5 5 0 0 1 5 -5 h0.5 v14.5 h-5.5z" fill="#e2c58f"/>
+    <path d="M22 38.5 h5.5 v14.5 h-0.5 a5 5 0 0 1 -5 -5z" fill="#5fa08f"/>
+    <rect x="32.5" y="30.5" width="16" height="3.2" rx="1.6" fill="#2f6f62"/>
+    <rect x="32.5" y="37.5" width="24" height="2.4" rx="1.2" fill="#cfd8d2"/>
+    <rect x="32.5" y="43" width="17" height="2.4" rx="1.2" fill="#cfd8d2"/>
+    <path d="M37 53 C37 62 39 66 42 66" fill="none" stroke="#e2c58f" stroke-width="3" stroke-linecap="round"/>
+    <rect x="42" y="51" width="38" height="29" rx="5" fill="#fbfaf5"/>
+    <path d="M42 56 a5 5 0 0 1 5 -5 h0.5 v29 h-0.5 a5 5 0 0 1 -5 -5z" fill="#5fa08f"/>
+    <rect x="52.5" y="57.5" width="16" height="3.2" rx="1.6" fill="#2f6f62"/>
+    <rect x="52.5" y="64.5" width="24" height="2.4" rx="1.2" fill="#cfd8d2"/>
+    <rect x="52.5" y="70" width="17" height="2.4" rx="1.2" fill="#cfd8d2"/>
+  </g>
+</svg>

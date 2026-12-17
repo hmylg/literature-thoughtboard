@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:thoughtboard:region-geometry:1",
+  "title": "Thoughtboard portable geometry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["geometry_version", "coordinate_system", "path", "fill_rule"],
+  "properties": {
+    "geometry_version": { "const": 1 },
+    "coordinate_system": { "const": "board-world" },
+    "path": {
+      "type": "string",
+      "maxLength": 1000000,
+      "pattern": "^[MmLlHhVvCcSsQqTtAaZz0-9eE.,+\\s-]*$"
+    },
+    "fill_rule": { "const": "evenodd" }
+  }
+}

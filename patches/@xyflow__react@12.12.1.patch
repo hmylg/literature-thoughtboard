@@ -1,0 +1,116 @@
+diff --git a/dist/esm/index.js b/dist/esm/index.js
+index 72aa6d70711afde0b5829e97b6cdd70ea81b8aa2..0652c9eb64064a621a49799c493e2754e0d8417b 100644
+--- a/dist/esm/index.js
++++ b/dist/esm/index.js
+@@ -1274,10 +1274,19 @@ function useResizeHandler(domNode) {
+         if (domNode.current) {
+             updateDimensions();
+             window.addEventListener('resize', updateDimensions);
+-            const resizeObserver = new ResizeObserver(() => updateDimensions());
++            // Thoughtboard: defer DOM-affecting store updates past observer delivery.
++            let resizeFrame;
++            const resizeObserver = new ResizeObserver(() => {
++                if (resizeFrame !== undefined) cancelAnimationFrame(resizeFrame);
++                resizeFrame = requestAnimationFrame(() => {
++                    resizeFrame = undefined;
++                    updateDimensions();
++                });
++            });
+             resizeObserver.observe(domNode.current);
+             return () => {
+                 window.removeEventListener('resize', updateDimensions);
++                if (resizeFrame !== undefined) cancelAnimationFrame(resizeFrame);
+                 resizeObserver.disconnect();
+             };
+         }
+@@ -2146,6 +2155,8 @@ function useVisibleNodeIds(onlyRenderVisible) {
+ const selector$b = (s) => s.updateNodeInternals;
+ function useResizeObserver() {
+     const updateNodeInternals = useStore(selector$b);
++    const resizeFrame = useRef(undefined);
++    const pendingUpdates = useRef(new Map());
+     const [resizeObserver] = useState(() => {
+         if (typeof ResizeObserver === 'undefined') {
+             return null;
+@@ -2160,12 +2171,22 @@ function useResizeObserver() {
+                     force: true,
+                 });
+             });
+-            updateNodeInternals(updates);
++            updates.forEach((value, id) => pendingUpdates.current.set(id, value));
++            if (resizeFrame.current === undefined) {
++                resizeFrame.current = requestAnimationFrame(() => {
++                    resizeFrame.current = undefined;
++                    const queued = pendingUpdates.current;
++                    pendingUpdates.current = new Map();
++                    updateNodeInternals(queued);
++                });
++            }
+         });
+     });
+     useEffect(() => {
+         return () => {
+             resizeObserver?.disconnect();
++            if (resizeFrame.current !== undefined) cancelAnimationFrame(resizeFrame.current);
++            pendingUpdates.current.clear();
+         };
+     }, [resizeObserver]);
+     return resizeObserver;
+diff --git a/dist/esm/index.mjs b/dist/esm/index.mjs
+index 72aa6d70711afde0b5829e97b6cdd70ea81b8aa2..0652c9eb64064a621a49799c493e2754e0d8417b 100644
+--- a/dist/esm/index.mjs
++++ b/dist/esm/index.mjs
+@@ -1274,10 +1274,19 @@ function useResizeHandler(domNode) {
+         if (domNode.current) {
+             updateDimensions();
+             window.addEventListener('resize', updateDimensions);
+-            const resizeObserver = new ResizeObserver(() => updateDimensions());
++            // Thoughtboard: defer DOM-affecting store updates past observer delivery.
++            let resizeFrame;
++            const resizeObserver = new ResizeObserver(() => {
++                if (resizeFrame !== undefined) cancelAnimationFrame(resizeFrame);
++                resizeFrame = requestAnimationFrame(() => {
++                    resizeFrame = undefined;
++                    updateDimensions();
++                });
++            });
+             resizeObserver.observe(domNode.current);
+             return () => {
+                 window.removeEventListener('resize', updateDimensions);
++                if (resizeFrame !== undefined) cancelAnimationFrame(resizeFrame);
+                 resizeObserver.disconnect();
+             };
+         }
+@@ -2146,6 +2155,8 @@ function useVisibleNodeIds(onlyRenderVisible) {
+ const selector$b = (s) => s.updateNodeInternals;
+ function useResizeObserver() {
+     const updateNodeInternals = useStore(selector$b);
++    const resizeFrame = useRef(undefined);
++    const pendingUpdates = useRef(new Map());
+     const [resizeObserver] = useState(() => {
+         if (typeof ResizeObserver === 'undefined') {
+             return null;
+@@ -2160,12 +2171,22 @@ function useResizeObserver() {
+                     force: true,
+                 });
+             });
+-            updateNodeInternals(updates);
++            updates.forEach((value, id) => pendingUpdates.current.set(id, value));
++            if (resizeFrame.current === undefined) {
++                resizeFrame.current = requestAnimationFrame(() => {
++                    resizeFrame.current = undefined;
++                    const queued = pendingUpdates.current;
++                    pendingUpdates.current = new Map();
++                    updateNodeInternals(queued);
++                });
++            }
+         });
+     });
+     useEffect(() => {
+         return () => {
+             resizeObserver?.disconnect();
++            if (resizeFrame.current !== undefined) cancelAnimationFrame(resizeFrame.current);
++            pendingUpdates.current.clear();
+         };
+     }, [resizeObserver]);
+     return resizeObserver;

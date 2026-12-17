@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" lang="en" width="540" height="80" viewBox="0 0 540 80">
+  <title id="title">Download</title>
+  <desc id="desc">macOS  ·  Windows · Choose a version</desc>
+  <style>
+    svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif }
+    .base { fill: #10594e; stroke: #29786a }
+    .ink { fill: #fff }
+    .muted { fill: #c9f3e6 }
+    .spot { fill: #e2faf0 }
+    .inverse { fill: #0f5547 }
+    .line { stroke: #e2faf0 }
+    .arrow { stroke: #0f5547 }
+    @media (prefers-color-scheme:dark) {
+      .base { fill: #145f52; stroke: #477b73 }
+      .ink { fill: #f4faf8 }
+      .muted { fill: #c7e1e1 }
+      .spot { fill: #a6ead6 }
+      .inverse { fill: #0a3540 }
+      .line { stroke: #a6ead6 }
+      .arrow { stroke: #0a3540 }
+    }
+  </style>
+  <rect x="1" y="1" width="538" height="78" rx="16" stroke-width="2" class="base"/>
+  <g class="line" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(18 16)"><path d="M24 4v26m-9-9 9 9 9-9M6 30v9q0 3 4 3h28q4 0 4-3v-9"/></g>
+  <text class="ink" x="78" y="34" font-size="24" font-weight="650">Download</text>
+  <text class="muted" x="78" y="60" font-size="18">macOS  ·  Windows</text>
+  <rect class="spot" x="305" y="17" width="214" height="46" rx="12"/>
+  <text class="inverse" x="396" y="47" font-size="19" font-weight="600" text-anchor="middle">Choose a version</text>
+  <path class="arrow" d="M479 40h19m-8-8 8 8-8 8" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

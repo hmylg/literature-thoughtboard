@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Literature Thoughtboard",
+  "version": "0.1.4",
+  "identifier": "org.thoughtboard.desktop",
+  "build": {
+    "beforeDevCommand": "node ../../scripts/prepare-mcp.mjs && pnpm dev",
+    "beforeBuildCommand": "node ../../scripts/prepare-mcp.mjs && pnpm build",
+    "devUrl": "http://127.0.0.1:1420",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "文献思想工作板",
+        "width": 1440,
+        "height": 960,
+        "minWidth": 1050,
+        "minHeight": 720
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Literature Thoughtboard contributors",
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "languages": ["English", "SimpChinese"],
+        "customLanguageFiles": {
+          "English": "nsis/English.nsh",
+          "SimpChinese": "nsis/SimpChinese.nsh"
+        },
+        "displayLanguageSelector": false
+      }
+    },
+    "resources": {
+      "../../../LICENSE": "LICENSE.txt",
+      "../../../THIRD_PARTY_NOTICES.txt": "THIRD_PARTY_NOTICES.txt",
+      "../../../third-party/RUST-COPYRIGHT.html": "RUST-COPYRIGHT.html"
+    },
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "externalBin": [
+      "binaries/thoughtboard-mcp"
+    ]
+  }
+}

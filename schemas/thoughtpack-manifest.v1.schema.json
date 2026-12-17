@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:thoughtboard:thoughtpack-manifest:1",
+  "title": "Thoughtpack v1 manifest contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "format_version",
+    "content_schema_version",
+    "scope",
+    "app_version",
+    "min_reader_version",
+    "created_at",
+    "object_counts",
+    "integrity",
+    "external_files_included"
+  ],
+  "properties": {
+    "format": {
+      "const": "thoughtpack"
+    },
+    "format_version": {
+      "enum": ["1.0.0", "1.1.0"]
+    },
+    "content_schema_version": {
+      "const": 1
+    },
+    "scope": {
+      "enum": ["workspace", "all"]
+    },
+    "source_workspace_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "app_version": {
+      "type": "string"
+    },
+    "min_reader_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T.+Z$"
+    },
+    "object_counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "required": [
+        "workspaces",
+        "boards",
+        "references",
+        "workspace_reference_selection",
+        "board_reference_selection",
+        "cards",
+        "card_references",
+        "assets",
+        "asset_usages",
+        "regions",
+        "region_memberships",
+        "edges"
+      ],
+      "maxProperties": 12
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "file"],
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "file": {
+          "const": "checksums.sha256"
+        }
+      }
+    },
+    "external_files_included": {
+      "const": false
+    },
+    "reading_anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["board_id"],
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "card_id": {
+          "type": ["string", "null"],
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "workspace"
+          }
+        }
+      },
+      "then": {
+        "required": ["source_workspace_id"]
+      },
+      "else": {
+        "not": {
+          "required": ["source_workspace_id"]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "format_version": {
+            "const": "1.1.0"
+          }
+        }
+      },
+      "then": {
+        "required": ["reading_anchor"]
+      },
+      "else": {
+        "not": {
+          "required": ["reading_anchor"]
+        }
+      }
+    }
+  ]
+}

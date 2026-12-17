@@ -1,0 +1,31 @@
+mod agent;
+mod agent_context;
+mod agent_read;
+mod agent_text;
+mod assets;
+mod commands;
+mod copy;
+mod geometry;
+mod history;
+mod model;
+mod mutations;
+mod pack;
+mod references;
+mod regions;
+mod rich_text;
+mod store;
+mod workspace_context;
+pub use commands::*;
+pub use model::*;
+pub use pack::ReadingAnchor;
+pub use references::*;
+pub use store::*;
+
+pub use agent::*;
+pub use agent_context::*;
+pub use agent_read::*;
+pub use agent_text::*;
+
+mod agent_setup;
+mod connection;
+pub use agent_setup::{AgentSetup, SetupClient, SetupScope, setup_home};

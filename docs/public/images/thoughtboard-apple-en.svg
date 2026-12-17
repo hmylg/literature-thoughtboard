@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" lang="en" width="666" height="98" viewBox="0 0 666 98">
+  <title id="title">Mac · Apple silicon</title>
+  <desc id="desc">M series  ·  Native arm64 · DMG</desc>
+  <style>
+    svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif }
+    .base { fill: #e8f6f0; stroke: #b1d4ca }
+    .ink { fill: #183732 }
+    .muted { fill: #3e5556 }
+    .spot { fill: #0a6254 }
+    .inverse { fill: #fff }
+    .line { stroke: #0a6254 }
+    .arrow { stroke: #fff }
+    @media (prefers-color-scheme:dark) {
+      .base { fill: #152d2c; stroke: #477b73 }
+      .ink { fill: #f4faf8 }
+      .muted { fill: #c7e1e1 }
+      .spot { fill: #a6ead6 }
+      .inverse { fill: #0a3540 }
+      .line { stroke: #a6ead6 }
+      .arrow { stroke: #0a3540 }
+    }
+  </style>
+  <rect x="1" y="1" width="664" height="96" rx="16" stroke-width="2" class="base"/>
+  <g class="line" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(25 22) scale(1.12)"><path d="M6 34V9q0-4 4-4h28q4 0 4 4v25M2 35h44l-3 5q-1 2-5 2H10q-4 0-5-2Z"/><path d="M15 26V14l9 9 9-9v12"/></g>
+  <text class="ink" x="107" y="43" font-size="28" font-weight="650">Mac · Apple silicon</text>
+  <text class="muted" x="107" y="74" font-size="21">M series  ·  Native arm64</text>
+  <rect class="spot" x="506" y="24" width="134" height="50" rx="12"/>
+  <text class="inverse" x="557" y="57" font-size="23" font-weight="600" text-anchor="middle">DMG</text>
+  <path class="arrow" d="M598 49h19m-8-8 8 8-8 8" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary
+*.thoughtpack binary
+*.patch text eol=lf -whitespace
+THIRD_PARTY_NOTICES.txt text eol=lf -whitespace
+third-party/** text eol=lf -whitespace

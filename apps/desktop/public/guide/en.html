@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect an agent · Literature Thoughtboard</title>
+  <style>
+    :root{color-scheme:light;--green:#225b50;--mint:#e5f0e9;--line:#d8e1dc}
+    *{box-sizing:border-box}
+    html{scroll-padding-top:24px}
+    body{margin:0;background:#f6f6f2;color:#202f32;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;grid-template-columns:190px 1fr}
+    nav{position:sticky;align-self:start;top:0;height:100vh;overflow:auto;padding:32px 15px;border-right:1px solid var(--line)}
+    a{color:var(--green);text-underline-offset:3px}
+    nav a{display:block;padding:7px 10px;font-size:14px;text-decoration:none;border-radius:8px}
+    a[aria-current],nav a:hover{background:var(--mint);font-weight:600}
+    main{width:100%;max-width:880px;margin:0 auto;padding:0 clamp(18px,4vw,48px) 50px;overflow-wrap:anywhere}
+    section{padding:26px 0;border-bottom:1px solid var(--line)}
+    h1,h2,h3,p{margin:0 0 .65em}
+    h1,h2,h3{line-height:1.2;letter-spacing:-.02em}
+    h1{font-size:clamp(28px,4vw,42px)} h2{font-size:23px} h3{margin-top:1.2em;font-size:17px}
+    small{display:block;color:var(--green);text-transform:uppercase;letter-spacing:.11em;font-weight:600;margin-bottom:14px;font-size:12px}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:22px 0 0}
+    .steps a,article{display:block;border:1px solid var(--line);background:white;border-radius:13px;padding:16px;text-decoration:none}
+    .steps a:hover{border-color:var(--green)} .steps strong{display:block;margin-bottom:16px}
+    .steps span{display:block;margin-top:6px;background:var(--mint);border-radius:6px;font-size:14px;padding:7px 10px}
+    kbd,code{background:#e9eeeb;padding:2px 4px;border-radius:4px;font-size:.9em}
+    aside,blockquote{padding:14px 18px;border-radius:10px;margin:12px 0;background:#f6ead6;color:#644223}
+    blockquote{background:var(--mint);color:var(--green)}
+    li+li,article+article{margin-top:10px} article h3{margin-top:0} article p:last-child{margin-bottom:0}
+    @media(max-width:700px){body{display:block}nav{height:auto;position:static;padding:12px;border-bottom:1px solid var(--line)}nav a{display:inline-block}}
+  </style>
+</head>
+<body>
+  <nav class="toc" aria-label="Contents">
+    <a href="#quick" aria-current="location">Overview</a>
+    <a href="#steps">Set up a client</a>
+    <a href="#scope">Choose a folder</a>
+    <a href="#boundary">Protect your data</a>
+    <a href="#behind">What changes</a>
+    <a href="#manual">Manual setup</a>
+    <a href="#other">Other clients</a>
+    <a href="#first">First request</a>
+    <a href="#faq">Troubleshooting</a>
+  </nav>
+  <main>
+    <section id="quick">
+      <small>Literature Thoughtboard · Offline guide</small>
+      <h1>Connect an agent</h1>
+      <p>Use Claude Code, Codex, or Antigravity to look up evidence on your boards. Start with the fictional sample and grant read-only access.</p>
+      <div class="steps">
+        <a href="#grant"><strong>1 &nbsp; Share a project</strong><span>Read only &nbsp;⌄</span><span>Save access</span></a>
+        <a href="#configure"><strong>2 &nbsp; Choose a client</strong><span>One project folder</span><span>Set up</span></a>
+        <a href="#check"><strong>3 &nbsp; Check access</strong><span>Test local service</span><span>New chat ↗</span></a>
+      </div>
+    </section>
+    <section id="steps">
+      <h2>Set up a client</h2>
+      <article id="grant"><h3>1 &nbsp; Share the sample</h3>
+      <p>On the welcome screen, choose <b>Preview sample</b> and then <b>Import and open</b>. On the board, choose <b>More → Connect an agent</b>. Set the sample to <b>Read only</b>, leave every other project at <b>No access</b>, and choose <b>Save access</b>.</p></article>
+      <article id="configure"><h3>2 &nbsp; Set up the tools</h3>
+      <p>Choose your client under <b>Quick setup</b>. Select <b>One project folder</b> and enter the full path of the folder you open in that client. In Finder, select the folder and press <kbd>⌥⌘C</kbd> to copy its path.</p>
+      <p>Check the destination file and choose <b>Set up</b>. Follow any instructions to quit or reopen your client. Approve the local server in the client if prompted.</p></article>
+      <article id="check"><h3>3 &nbsp; Verify both ends</h3>
+      <p>Choose <b>Test local service</b> to confirm that the bundled helper starts and lists its tools. Reload the client configuration, open the same folder, and start a new chat. Try the <a href="#first">first request</a>. Check that only the sample is visible.</p>
+      <p>In Antigravity, refresh <b>MCP Servers</b> or reopen the workspace before you start the chat.</p></article>
+    </section>
+    <section id="scope">
+      <h2>Choose where the tools appear</h2>
+      <p><b>One project folder</b> makes the tools available in that folder. <b>All folders</b> enables them across the client. Project permissions separately control which Thoughtboard projects the tools can read or edit.</p>
+      <p>Antigravity uses <code>.agents/mcp_config.json</code> in the selected folder or <code>.gemini/config/mcp_config.json</code> under your home directory. If your client uses a different location, follow its settings and use manual setup.</p>
+    </section>
+    <section id="boundary">
+      <h2>Protect your data</h2>
+      <aside>Your agent may send material to its model provider. Check its privacy settings and your right to share the material before granting access.</aside>
+      <p>New and restored projects start with <b>No access</b>. These permissions apply to Thoughtboard tools. Other programs may also have direct file access through your operating system.</p>
+      <p>To revoke access, select <b>No access</b> and choose <b>Save access</b>. This takes effect on the next request. Copies already sent to a client may remain there.</p>
+    </section>
+    <section id="behind">
+      <h2>What changes during setup</h2>
+      <p>The app backs up existing settings, updates the Thoughtboard entry, and checks the result. Keep configuration files, backups and generated commands private. They can contain personal paths.</p>
+      <p>The client launches <code>thoughtboard-mcp</code> locally over standard input and output (stdio). It uses the same library as the app. Run setup again if you move the app or switch libraries.</p>
+    </section>
+    <section id="manual">
+      <h2>Manual setup</h2>
+      <p>Expand <b>Manual setup</b>. Review the command generated on this device before running it. For file-based setup, back up the target first and merge the <code>thoughtboard</code> entry. Preserve existing services, disabled tools and access restrictions.</p>
+      <p>If an existing entry points to a remote service or uses custom arguments, inspect it before making changes. For a linked settings file, check where the link points.</p>
+    </section>
+    <section id="other">
+      <h2>Other clients</h2>
+      <p>Choose <b>Other or custom client</b> and check that your client supports local MCP servers over stdio. Copy the program path and each argument into its own field. A client that accepts only remote URLs cannot start the bundled helper.</p>
+    </section>
+    <section id="first">
+      <h2>Your first request</h2>
+      <blockquote>Call tb_list_workspaces and list the projects I can access. In the sample, search for “3b”. Show the question and the counterevidence with their cards, boards, and sources. Leave everything unchanged.</blockquote>
+      <p>For a specific region, copy its reference from the region panel and paste it into the chat. A reference identifies the region. The agent still needs permission to read it.</p>
+      <p>When you are ready to edit, export a backup. Grant <b>Can edit</b> only where needed. Ask the agent to preview the affected cards and wait for approval before writing.</p>
+    </section>
+    <section id="faq">
+      <h2>Troubleshooting</h2>
+      <h3>The service works, but the client shows no tools.</h3>
+      <p>Check the folder, reload the client, and open a new chat. Review its trust prompts. In Thoughtboard, choose <b>Refresh activity</b>. A recent request confirms contact, but the request itself may have failed.</p>
+      <h3>The project list is empty.</h3>
+      <p>Confirm that the correct library is open. Save read access for the sample and ask again. After restoring a backup, grant access to the new copy and copy any region references again.</p>
+      <h3>A card changed while the agent was working.</h3>
+      <p>Ask the agent to read the latest version and show a new preview. Review the changes before retrying.</p>
+    </section>
+  </main>
+  <script src="toc.js"></script>
+</body>
+</html>

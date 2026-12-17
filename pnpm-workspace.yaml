@@ -1,0 +1,6 @@
+packages:
+  - apps/desktop
+onlyBuiltDependencies:
+  - esbuild
+patchedDependencies:
+  '@xyflow/react@12.12.1': patches/@xyflow__react@12.12.1.patch
