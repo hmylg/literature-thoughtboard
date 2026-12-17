@@ -12,7 +12,7 @@ const fixture = process.env.THOUGHTBOARD_READING_FIXTURE;
 const approved = [
   'b1ddd3c49f4cbf7924fb5a0698bfaf973a4bc8e4f2a19c54017f608f9c4c95fb',
   'e0297571c8392898193eb3020f1daadbb3524b915cf1fa832d991297396c6e74',
-  '9e42a0fd8f97dafc38bd886379acdfa8218ee5bd741f3ce8cf5d513dede66d39',
+  '3295eea124a2f53f1d7e34359c606d21ace9c64aa1af361e2cf99de627d0c8c2',
 ];
 const binary = resolve(
   'target/debug/thoughtboard-cli' +

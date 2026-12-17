@@ -3,7 +3,7 @@ use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
 use serde_json::{Value, json};
 use std::{
     path::{Path, PathBuf},
-    time::Duration,
+    time::{Duration, Instant},
 };
 pub const WORKSPACE_ID: &str = "00000000-0000-4000-8000-000000000001";
 pub const BOARD_ID: &str = "00000000-0000-4000-8000-000000000002";
@@ -23,6 +23,24 @@ pub fn default_data_dir() -> Result<PathBuf> {
             Error::Validation("无法确定应用数据目录，请指定 THOUGHTBOARD_DATA_DIR".into())
         })
 }
+fn enable_wal(db: &Connection) -> rusqlite::Result<()> {
+    // Two first opens can both hold a read lock while switching to WAL.
+    // SQLite may return BUSY immediately to break the deadlock, bypassing
+    // busy_timeout. Retry only this pragma, before any migration or write.
+    let start = Instant::now();
+    let mut pause = Duration::from_millis(5);
+    while let Err(error) = db.pragma_update(None, "journal_mode", "WAL") {
+        if error.sqlite_error_code() != Some(rusqlite::ErrorCode::DatabaseBusy)
+            || start.elapsed() + pause > Duration::from_millis(200)
+        {
+            return Err(error);
+        }
+        std::thread::sleep(pause);
+        pause *= 2;
+    }
+    Ok(())
+}
+
 impl Store {
     pub fn open(root: impl AsRef<Path>) -> Result<Self> {
         std::fs::create_dir_all(root.as_ref().join("assets"))?;
@@ -30,7 +48,7 @@ impl Store {
             root: root.as_ref().to_path_buf(),
         };
         let mut db = store.connect()?;
-        db.pragma_update(None, "journal_mode", "WAL")?;
+        enable_wal(&db)?;
         let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
         let version: i64 = tx.pragma_query_value(None, "user_version", |r| r.get(0))?;
         match version {

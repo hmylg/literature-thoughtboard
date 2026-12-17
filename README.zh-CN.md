@@ -75,7 +75,7 @@
 
 **需要写回时再授权。** 项目默认「不开放」。写入需要项目设为「可编辑」，且 MCP 进程允许写入。建议先审阅方案，再请智能体预演批量修改。正式提交时会检查权限和版本，任一步失败整批回滚。成功后在撤销历史范围内可整批撤销。审阅建议由你和客户端完成。
 
-0.1.4 的本地 MCP（Model Context Protocol）服务提供 33 个工具。应用提供 Codex、Claude Code 和 Antigravity 的配置入口，其他支持本地 stdio MCP 的客户端可手动配置。请在实际客户端里验证读取范围。Antigravity 登录后的完整流程仍待验证。[配置步骤与权限图](docs/public/AGENT_GUIDE.md)
+本地 MCP（Model Context Protocol）服务提供 33 个工具。应用提供 Codex、Claude Code 和 Antigravity 的配置入口，其他支持本地 stdio MCP 的客户端可手动配置。请在实际客户端里验证读取范围。Antigravity 登录后的完整流程仍待验证。[配置步骤与权限图](docs/public/AGENT_GUIDE.md)
 
 ## 安装与启动
 

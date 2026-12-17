@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import type { Snapshot } from '../../apps/desktop/src/types';
 
 const fixture = process.env.THOUGHTBOARD_GRAPH_FIXTURE;
-const hash = 'a47a394e3b785f690128fec24732f1119b1b6fe7a7110774ceddee0cdb1c2792';
+const hash = '3672912990c4512a1a0f2c7c9422ff1536393ff09e5d6eebfb980818be26727f';
 if (fixture) {
   test('M6 · open, zoom, drag and edit an illustrated 200-card graph', async ({
     page,

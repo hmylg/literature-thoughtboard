@@ -275,10 +275,10 @@
     "docs/public/images/thoughtboard-windows-zh.svg": "7f99b24699ad985e4b5196e1c89a4808ce22b96cf5c5e4aa475ef175b1646bac",
     "docs/public/images/welcome-en.png": "44df758478a0b5000e2cac428b0bd180af8d793230656cd5966147d74b579d4a",
     "docs/public/images/welcome.png": "ae7fb2caec3a78a9356f28b3c53b09a99df1b5158b9c3680b60d62e18e38bad7",
-    "examples/demo_workspace.thoughtpack": "aa0e92aaa6fad27626af1512e06d12c6477301288cfcbc6436de719f8b61599c",
-    "examples/demo_workspace_en.thoughtpack": "69d603cf8142a52558c44377b3bc72597857857b7cd0b9dd1b673c2fee27c85b",
+    "examples/demo_workspace.thoughtpack": "eead99126c4c25b91adfa9087815adead6d5ded8eed719920ade73fb43aff964",
+    "examples/demo_workspace_en.thoughtpack": "6ebb56d58e31b56fcbf9daa2af4e3be49abad8b29a6e0626f8c379f77420c88f",
     "examples/fixtures/thermal-demo.png": "679c767838046425ec5209dbdfd2d3895ba21479f862ab52c7b82218f7273778",
-    "examples/quick_start.thoughtpack": "77cabd559f33d7d2112c7247383172b6674339665108862187500e3212799f4a",
-    "examples/quick_start_en.thoughtpack": "8ff3b1b90cbb7dad961e0cfe1b7225d30508b9819bfa3b35c0680fac5007194d"
+    "examples/quick_start.thoughtpack": "037fc8b26d124fb2de0438841b7e740365735bda809b09181cea254494a08989",
+    "examples/quick_start_en.thoughtpack": "8bfda16b4d577dfbf5b8686eec28b2e14e56dd479038633810660d37b337de67"
   }
 }

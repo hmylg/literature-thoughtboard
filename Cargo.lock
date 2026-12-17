@@ -3843,7 +3843,7 @@ dependencies = [
 
 [[package]]
 name = "thoughtboard-cli"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "clap",
  "serde_json",
@@ -3853,7 +3853,7 @@ dependencies = [
 
 [[package]]
 name = "thoughtboard-core"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "directories",
  "image",
@@ -3871,7 +3871,7 @@ dependencies = [
 
 [[package]]
 name = "thoughtboard-desktop"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "rfd",
  "serde_json",
@@ -3883,7 +3883,7 @@ dependencies = [
 
 [[package]]
 name = "thoughtboard-mcp"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "base64 0.23.1",
  "clap",

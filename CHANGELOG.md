@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5 · 2026-12-17
+
+- Fix an intermittent startup failure when the desktop app and local agents open the same new library at once. The fix retries only the initial switch to SQLite write-ahead logging. Existing data and archive formats are unchanged.
+- Check that three simultaneous first opens share the same library ID and leave the database intact.
+
 ## [0.1.4](https://github.com/hmylg/literature-thoughtboard/releases/tag/v0.1.4) · Pre-release · 2026-12-17
 
 First public pre-release for macOS (Apple silicon and Intel) and Windows x64. [Download and install](docs/public/DOWNLOAD.md) · [下载与安装](docs/public/DOWNLOAD.zh-CN.md)

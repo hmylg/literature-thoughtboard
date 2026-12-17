@@ -73,7 +73,7 @@ The papers, authors, page numbers, and data in this example are fictional. Thoug
 
 **Enable editing when you're ready.** Projects start with **No access**. Writing requires both **Can edit** for the project and a write-enabled MCP server. We recommend reviewing the proposal in your client and asking for a batch preview first. A commit checks permissions and revisions. If one action fails, the entire batch rolls back. You can undo a successful batch in one step while it remains in the history.
 
-The local Model Context Protocol (MCP) server in 0.1.4 exposes 33 tools. The app offers setup for Codex, Claude Code, and Antigravity. Other local stdio MCP clients can be configured manually. Check what your client can actually read. The full signed-in Antigravity workflow still needs testing. [Connection steps and permissions](docs/public/GUIDE.en.md#connecting-a-local-agent)
+The local Model Context Protocol (MCP) server exposes 33 tools. The app offers setup for Codex, Claude Code, and Antigravity. Other local stdio MCP clients can be configured manually. Check what your client can actually read. The full signed-in Antigravity workflow still needs testing. [Connection steps and permissions](docs/public/GUIDE.en.md#connecting-a-local-agent)
 
 ## Installation
 

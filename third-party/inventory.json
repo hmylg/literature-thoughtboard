@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "version": "0.1.4",
+  "version": "0.1.5",
   "rust": "1.99.1",
-  "notices_sha256": "77cdaf06789d3325efa2de76e13886b907d8db71edfb8678ccbb1a475ec18fad",
+  "notices_sha256": "0da8c287cbb338c9c4d55077ad973c54e96f909bdb4645c43d72b0e5c4304f12",
   "packages": [
     {
       "registry": "cargo",

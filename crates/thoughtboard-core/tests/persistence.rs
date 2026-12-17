@@ -1,4 +1,33 @@
 use thoughtboard_core::{CARD_A, Store, UpdateCard, UpdateRegion};
+
+#[test]
+fn simultaneous_first_opens_share_one_initialized_library() {
+    use std::{sync::Barrier, thread};
+
+    for _ in 0..8 {
+        let temp = tempfile::tempdir().unwrap();
+        let path = temp.path();
+        let ready = Barrier::new(3);
+        let open = || {
+            ready.wait();
+            let store = Store::open(path).unwrap();
+            store.snapshot().unwrap()["data"]["library_id"].clone()
+        };
+        thread::scope(|scope| {
+            let first = scope.spawn(open);
+            let second = scope.spawn(open);
+            let id = open();
+            uuid::Uuid::parse_str(id.as_str().unwrap()).unwrap();
+            assert_eq!(first.join().unwrap(), id);
+            assert_eq!(second.join().unwrap(), id);
+        });
+        let db = Store::open(path).unwrap().diagnostics().unwrap();
+        assert_eq!(db["journal_mode"], "wal");
+        assert_eq!(db["integrity"], "ok");
+        assert_eq!(db["foreign_key_errors"], 0);
+    }
+}
+
 fn update(revision: i64) -> UpdateCard {
     UpdateCard {
         title_content_json: None,

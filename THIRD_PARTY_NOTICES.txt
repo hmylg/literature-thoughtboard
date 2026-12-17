@@ -1,4 +1,4 @@
-Literature Thoughtboard 0.1.4 — third-party notices
+Literature Thoughtboard 0.1.5 — third-party notices
 
 These terms apply to their respective components. The project MIT license is
 provided separately. This file conservatively covers the Cargo lock (including
