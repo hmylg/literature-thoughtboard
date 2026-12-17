@@ -2,21 +2,21 @@
 
 [English](DOWNLOAD.md) · **简体中文** · [返回首页](../../README.zh-CN.md) · [安装图解](QUICKSTART.md)
 
-**0.1.4 预发布版** · [官方发布页](https://github.com/hmylg/literature-thoughtboard/releases/tag/v0.1.4)
+**0.1.5 正式版** · [官方发布页](https://github.com/hmylg/literature-thoughtboard/releases/tag/v0.1.5)
 
 请只从本项目的 GitHub Releases 页面下载。两个 Mac 入口共用同一个通用安装包，只需下载一次。
 
-[![下载 Mac · Apple 芯片 · DMG](images/thoughtboard-apple-zh.svg)](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-macos-universal.dmg)
+[![下载 Mac · Apple 芯片 · DMG](images/thoughtboard-apple-zh.svg)](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.5/literature-thoughtboard-0.1.5-macos-universal.dmg)
 
-**[下载 Mac · Apple 芯片 · DMG](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-macos-universal.dmg)**
+**[下载 Mac · Apple 芯片 · DMG](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.5/literature-thoughtboard-0.1.5-macos-universal.dmg)**
 
-[![下载 Mac · Intel 芯片 · DMG](images/thoughtboard-intel-zh.svg)](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-macos-universal.dmg)
+[![下载 Mac · Intel 芯片 · DMG](images/thoughtboard-intel-zh.svg)](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.5/literature-thoughtboard-0.1.5-macos-universal.dmg)
 
-**[下载 Mac · Intel 芯片 · DMG](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-macos-universal.dmg)**
+**[下载 Mac · Intel 芯片 · DMG](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.5/literature-thoughtboard-0.1.5-macos-universal.dmg)**
 
-[![下载 Windows x64 · EXE](images/thoughtboard-windows-zh.svg)](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-windows-x64-setup.exe)
+[![下载 Windows x64 · EXE](images/thoughtboard-windows-zh.svg)](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.5/literature-thoughtboard-0.1.5-windows-x64-setup.exe)
 
-**[下载 Windows x64 · EXE](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-windows-x64-setup.exe)**
+**[下载 Windows x64 · EXE](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.5/literature-thoughtboard-0.1.5-windows-x64-setup.exe)**
 
 ## 怎么选
 

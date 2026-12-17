@@ -18,7 +18,9 @@
 
 ![打开 Mac 安装包后，应用在左，Applications 在右](images/install-macos.png)
 
-当前使用临时签名，未使用 Apple Developer ID，也未公证。若系统拦截，请保留保护设置，使用[源码构建](../../README.zh-CN.md#从源码启动)或等待已公证的版本。
+当前使用临时签名，未使用 Apple Developer ID，也未公证。若 macOS 提示无法验证开发者，请先确认应用来自本项目的 GitHub Releases 页面。
+
+仅在你信任这个应用并确认它未被改动时，才可按 [Apple 官方说明](https://support.apple.com/zh-cn/102445) 前往「系统设置 → 隐私与安全性 → 仍要打开」。若系统提示应用已损坏或含恶意软件，或你无法确认来源，请停止安装。请保持系统防护开启，也可以选择[从源码构建](../../README.zh-CN.md#从源码启动)。
 
 ### Windows x64
 

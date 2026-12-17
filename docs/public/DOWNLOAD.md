@@ -2,21 +2,21 @@
 
 **English** · [简体中文](DOWNLOAD.zh-CN.md) · [Overview](../../README.md) · [Installation guide](GUIDE.en.md)
 
-**0.1.4 Pre-release** · [Official GitHub release](https://github.com/hmylg/literature-thoughtboard/releases/tag/v0.1.4)
+**0.1.5 Release** · [Official GitHub release](https://github.com/hmylg/literature-thoughtboard/releases/tag/v0.1.5)
 
 Download only from this project’s GitHub Releases page. Both Mac links use the same universal DMG. Download it just once.
 
-[![Download Mac · Apple silicon · DMG](images/thoughtboard-apple-en.svg)](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-macos-universal.dmg)
+[![Download Mac · Apple silicon · DMG](images/thoughtboard-apple-en.svg)](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.5/literature-thoughtboard-0.1.5-macos-universal.dmg)
 
-**[Download Mac · Apple silicon · DMG](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-macos-universal.dmg)**
+**[Download Mac · Apple silicon · DMG](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.5/literature-thoughtboard-0.1.5-macos-universal.dmg)**
 
-[![Download Mac · Intel · DMG](images/thoughtboard-intel-en.svg)](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-macos-universal.dmg)
+[![Download Mac · Intel · DMG](images/thoughtboard-intel-en.svg)](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.5/literature-thoughtboard-0.1.5-macos-universal.dmg)
 
-**[Download Mac · Intel · DMG](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-macos-universal.dmg)**
+**[Download Mac · Intel · DMG](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.5/literature-thoughtboard-0.1.5-macos-universal.dmg)**
 
-[![Download Windows x64 · EXE](images/thoughtboard-windows-en.svg)](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-windows-x64-setup.exe)
+[![Download Windows x64 · EXE](images/thoughtboard-windows-en.svg)](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.5/literature-thoughtboard-0.1.5-windows-x64-setup.exe)
 
-**[Download Windows x64 · EXE](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.4/literature-thoughtboard-0.1.4-windows-x64-setup.exe)**
+**[Download Windows x64 · EXE](https://github.com/hmylg/literature-thoughtboard/releases/download/v0.1.5/literature-thoughtboard-0.1.5-windows-x64-setup.exe)**
 
 ## Which Mac do I have?
 

@@ -10,7 +10,9 @@ Import the sample after switching to English to follow this guide. You can work 
 
 [Choose your Mac or Windows installer](DOWNLOAD.md). Download only from this project’s GitHub Releases page. Export a full `.thoughtpack` backup before upgrading.
 
-**macOS** · Open the DMG, drag Literature Thoughtboard into Applications, eject the disk image, and launch the installed copy. Use Spotlight to find **Literature Thoughtboard** or **文献工作板**. The universal app runs natively on Apple silicon (arm64). It includes an Intel build (x86_64) that still needs a hardware test. The app has an ad hoc signature and lacks Developer ID signing and Apple notarization. If macOS blocks the app, keep protections enabled. You can [build from source](../../README.md#run-from-source) or wait for a notarized release.
+**macOS** · Open the DMG, drag Literature Thoughtboard into Applications, eject the disk image, and launch the installed copy. Use Spotlight to find **Literature Thoughtboard** or **文献工作板**. The universal app runs natively on Apple silicon (arm64). It includes an Intel build (x86_64) that still needs a hardware test. The app has an ad hoc signature and lacks Developer ID signing and Apple notarization. If macOS cannot verify the developer, first confirm that you downloaded the app from this project’s GitHub Releases page.
+
+Only if you trust the app and are sure it has not been modified, follow [Apple’s instructions](https://support.apple.com/en-us/102445) for **System Settings → Privacy & Security → Open Anyway**. If macOS reports damage or malware, or you are unsure, stop. Keep system protections enabled. You can also [build from source](../../README.md#run-from-source).
 
 ![Mounted macOS image showing the app and Applications shortcut](images/install-macos.png)
 
