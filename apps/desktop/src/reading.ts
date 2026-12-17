@@ -234,11 +234,17 @@ export function useReadingPlace(
     },
     [canvas, current, flow, id, startWithOverview],
   );
-  const restore = useCallback(() => showBoard(false), [showBoard]);
+  // React Flow defers onInit. A callback queued for the previous board
+  // must not replace the current view and save it under the new board ID.
+  const activeView = useRef<string | undefined>(undefined);
+  const restore = useCallback(() => {
+    if (activeView.current === id) showBoard(false);
+  }, [id, showBoard]);
   useLayoutEffect(() => {
     const data = current.current?.data,
       box = canvas.current;
     if (!id || !workspace || !data || !box) return;
+    activeView.current = id;
     write(key(data, 'last', workspace), id);
     let card = place(data, id)?.card;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -278,6 +284,7 @@ export function useReadingPlace(
     box.addEventListener('focusin', mark, true);
     window.addEventListener('pagehide', save);
     return () => {
+      activeView.current = undefined;
       sub();
       clearTimeout(timer);
       saveRef.current = () => {};

@@ -1241,6 +1241,11 @@ test('M2 global text and geometry history survives reload for 20 undo and redo s
     await page.getByRole('button', { name: '重做', exact: true }).click();
     await expect.poll(() => snapshot().data.history.undo_count).toBe(i + 1);
   }
+  // A committed redo is observable from the CLI before the UI finishes
+  // processing it. Start editing once the board accepts history commands.
+  await expect(
+    page.getByRole('button', { name: '撤销', exact: true }),
+  ).toBeEnabled();
   const editor = page
     .locator('[data-card-id]')
     .first()
@@ -1250,6 +1255,9 @@ test('M2 global text and geometry history survives reload for 20 undo and redo s
   await page.keyboard.press('ControlOrMeta+z');
   await expect.poll(() => snapshot().data.cards[0].plain_text).toBe(original);
   await expect(editor).toContainText(original.split('\n')[0]);
+  await expect(
+    page.getByRole('button', { name: '重做', exact: true }),
+  ).toBeEnabled();
   await page.keyboard.press('ControlOrMeta+Shift+z');
   await expect(editor).toContainText('正文使用同一份撤销历史');
 });
@@ -2771,6 +2779,7 @@ test('Reading 02 · view and last board survive home, switch and reload', async 
   const initial = snapshot().data.boards[0].id;
   const zoom = page.getByLabel('缩放比例', { exact: true });
   await zoomTo(page, '50%');
+  await expect(zoom).toHaveText('50%');
   await page.getByRole('button', { name: '新建画板', exact: true }).click();
   await page
     .getByRole('dialog')
@@ -2781,11 +2790,13 @@ test('Reading 02 · view and last board survive home, switch and reload', async 
   await expect(boards).not.toHaveValue(initial);
   const next = await boards.inputValue();
   await zoomTo(page, '116%');
+  await expect(zoom).toHaveText('116%');
   await page.getByRole('button', { name: '项目首页' }).click();
   await page.locator('.workspace-tile').first().click();
   await expect(boards).toHaveValue(next);
   await expect(zoom).toHaveText('116%');
   await boards.selectOption(initial);
+  await expect(boards).toHaveValue(initial);
   await expect(zoom).toHaveText('50%');
   await expect
     .poll(() => snapshot().data.preferences.value.active_board)

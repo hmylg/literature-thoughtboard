@@ -2,6 +2,7 @@
 
 ## 0.1.4 · Unreleased candidate
 
+- Keep each board's zoom and reading position when switching boards immediately after returning from project home.
 - Open a hands-on practice board from Welcome, project home or Help. Six editable cards demonstrate moving, resizing, writing, adding, deleting, undoing, citing, linking and grouping.
 - Track five saved actions in the sidebar. Resume a practice project or make a fresh copy without replacing earlier work. Use separate English and Chinese boards.
 - Verify both embedded practice projects during installation checks. Open the board from Help in the packaged WebView test.
